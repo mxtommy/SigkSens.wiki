@@ -1,6 +1,6 @@
 ## SigkSens Overview
 
-(If you already know what SigkSens is and you're ready to go, [click here for the Getting Started documentation](/Getting-Started).)
+(If you already know what SigkSens is and you're ready to go, [click here for the Getting Started documentation](https://github.com/mxtommy/SigkSens/wiki/Getting-Started).)
 
 SigkSens is a program that runs on an ESP8266-compatible micro-controller unit ("the MCU" from now on), for the purpose of collecting data from various pre-defined sensors and sending it to your SignalK Node Server. It's assumed that you know what the Node Server is, and that you have one set up, or are going to. Currently, sensors are defined for gathering the following data: temperature, humidity, pitch/roll/yaw, and generic digital and analog inputs. (For example, the generic digital input could be used for engine RPM, and the generic analog input could be used for bilge water level.) Because the hardware is so inexpensive, the idea is to put one MCU close to each thing or area you want to monitor (main engine, generator, bilge pump, fuel tanks, etc.), each with a relatively small number of sensors connected to it. Collectively, all of the sensors and all of the MCU's gather as much data as you want from all over the boat, and send it all to your SignalK Node Server. The Node Server then makes all of that data (plus any other data it has, such as the data from your boat's NMEA network, via an iKommunicate Gateway) available for display on any number of SignalK "consumers", such as the Instrument Panel (included with the Node Server) or [WilhemSK](https://www.wilhelmsk.com/).
 
@@ -24,4 +24,4 @@ After you configure all of your sensors, you should be ready to go. When the MCU
 * Start sending data from all of your sensors to the Node Server.
 * The Node Server makes all of its data (from SigkSense and from an iKommunicate Gateway if you have one) available to any SignalK consumer that has access to the Node Server, through your local network.
 
-Next up: [Getting Started](/Getting-Started) 
+Next up: [Getting Started](https://github.com/mxtommy/SigkSens/wiki/Getting-Started) 
