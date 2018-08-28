@@ -1,6 +1,6 @@
 ## SigkSens Getting Started
 
-This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](Overview.md). If you've been through this document already, and are now ready to add an actual sensor, [click here](Add_A_Sensor.md).
+This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](https://github.com/mxtommy/SigkSens/wiki/Overview). If you've been through this document already, and are now ready to add an actual sensor, [click here](Add_A_Sensor.md).
 
 ### Prerequisites
 * You have the latest version of the Arduino IDE, or PlatformIO, installed and working. SigkSens currently works with either of these IDE's - you need only one of them.
