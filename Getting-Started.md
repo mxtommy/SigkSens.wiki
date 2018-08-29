@@ -151,7 +151,7 @@ Congratulations! Your MCU is sending data to your SignalK Node Server, and the N
 One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
 
 http://[your_mcu_IP_address]/index.html   Displays something like this:
-
+![last delta page](https://user-images.githubusercontent.com/15186790/44800760-31d76580-ab85-11e8-96d1-bf8bd0a62936.png)
 
 ### Stuff You May or May Not Need to Ever Do
 
@@ -191,6 +191,3 @@ http://1.2.3.4/resetConfig    (replace 1.2.3.4 with the IP addres of your MCU)
 
 This will erase the SSID and password of the network you have been connecting to, as well as the hostname of your MCU. If you use the hostname in any other program, be sure to write down the name before you do the reset, so you can re-enter it exactly the same as before. It will also restart the MCU in AP (access point) mode, with the network named "Unconfigured Sensor". See ["Configure Network Settings"](#configure-network-settings) for what to do next.
 
-TODO:
-
-- document http://10.10.0.108/index.html - which is a "live" output of the MCU's activated sensors
