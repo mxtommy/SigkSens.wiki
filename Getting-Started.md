@@ -90,7 +90,8 @@ TODO: write the instructions for PIO
 
 3. You probably know which network you want to connect to - it's got to be one that your SignalK Node Server has access to - so select "Configure WiFi (No Scan)". (It's faster than the one that scans.)
 
-4. Enter the SSID of the network, and the password. Enter the name you want to give your MCU - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc. 
+4. Enter the SSID of the network, and the password. Enter the name you want to give your MCU - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc.
+
 ![wifi config ready to save](https://user-images.githubusercontent.com/15186790/44799015-f175e880-ab80-11e8-9d0f-25c9562c6fd5.png)
 
 5. Click "Save". The info will be saved to the memory on the MCU, and the MCU will be restarted, and attempt to login to your network with the new information.
