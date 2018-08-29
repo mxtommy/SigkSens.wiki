@@ -43,6 +43,7 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
 4. From the main menu, select Sketch - Include library - Add .ZIP Library. Browse to wherever you saved Reactduino-master.zip in step 2, click on it, then click on [OK].
+![install zip library](https://user-images.githubusercontent.com/15186790/44798977-de631880-ab80-11e8-8d14-f36a998bfb20.png)
 
 5. The ZIP file will be extracted to the folder where the Arduino IDE wants all of its library files, and you'll see "Library added to your libraries. Check 'include library' menu." in the middle of the IDE screen. (You don't need to check anything, though.)
 ![after adding a library in ide](https://user-images.githubusercontent.com/15186790/44798885-a3f97b80-ab80-11e8-8c8c-46d689fd9238.png)
@@ -80,7 +81,8 @@ TODO: write the instructions for PIO
 ### Configure Network Settings
 1. Bring up a list of available wifi networks on your computer, phone, or tablet. One of them should be "Unconfigured Sensor" - select it. It's an open connection (no password), so it should connnect.
 
-2. A new browser tab or window may open automatically, or you may need to open one manually, then go to http://192.168.4.1. You'll see four choices (TODO: insert screen shot): 
+2. A new browser tab or window may open automatically, or you may need to open one manually, then go to http://192.168.4.1. You'll see four choices:
+![initial config screen](https://user-images.githubusercontent.com/15186790/44798975-da36fb00-ab80-11e8-8146-ce05f6e7867d.png)
 * Configure WiFi (this scans for available networks)
 * Configure WiFi (No Scan) (this one doesn't, but it has an option to do so if you need to)
 * Info (shows a bunch of technical details about your device and your network)
