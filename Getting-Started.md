@@ -42,9 +42,10 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
-4. From the main menu, select Sketch - Include library - Add .ZIP Library. Browse to wherever you saved Reactduino-master.zip in step 2, click on it, then click on [OK]. (TODO: Include a screenshot here.)
+4. From the main menu, select Sketch - Include library - Add .ZIP Library. Browse to wherever you saved Reactduino-master.zip in step 2, click on it, then click on [OK].
 
-5. The ZIP file will be extracted to the folder where the Arduino IDE wants all of its library files, and you'll see "Library added to your libraries. Check 'include library' menu." in the middle of the IDE screen. (You don't need to check anything, though.) (TODO: Insert screenshot here.)
+5. The ZIP file will be extracted to the folder where the Arduino IDE wants all of its library files, and you'll see "Library added to your libraries. Check 'include library' menu." in the middle of the IDE screen. (You don't need to check anything, though.)
+![after adding a library in ide](https://user-images.githubusercontent.com/15186790/44798885-a3f97b80-ab80-11e8-8c8c-46d689fd9238.png)
 
 6. Install the following libraries using the "download and install from a ZIP file" method you just did in steps 2 - 5.
 * ESPAsyncTCP - [here on GitHub](https://github.com/me-no-dev/ESPAsyncTCP).
