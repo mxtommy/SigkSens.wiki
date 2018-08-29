@@ -38,7 +38,7 @@ If you're new to the Arduino IDE, you may not know about libraries yet. A librar
 
 2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called Reactduino-master.zip will be downloaded there. You can close the GitHub page now.
 
-NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find a folder in the ../SigkSens/Libraries folder for each one. (TODO: mxtommy - please replace all the individual library files in the repo to only the ZIP files for each one, OR, delete all of them from the project, and leave it up to each user to find them.)
+NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find a folder in the ../SigkSens/Libraries folder for each one. (TODO: Issue #37 - replace all the individual library files in the repo to only the ZIP files for each one, OR, delete all of them from the project, and leave it up to each user to find them.)
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
@@ -90,12 +90,12 @@ TODO: write the instructions for PIO
 
 3. You probably know which network you want to connect to - it's got to be one that your SignalK Node Server has access to - so select "Configure WiFi (No Scan)". (It's faster than the one that scans.)
 
-4. Enter the SSID of the network, and the password. Enter the name you want to give your MCU - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc. (TODO: screenshot of completed screen)
+4. Enter the SSID of the network, and the password. Enter the name you want to give your MCU - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc. 
+![wifi config ready to save](https://user-images.githubusercontent.com/15186790/44799015-f175e880-ab80-11e8-9d0f-25c9562c6fd5.png)
 
 5. Click "Save". The info will be saved to the memory on the MCU, and the MCU will be restarted, and attempt to login to your network with the new information.
 
 TODO: document what happens if it can't login, maybe because of an incorrect SSID or pw.
-
 
 ### First Test
 You're ready to see if everything is working! 
@@ -105,7 +105,8 @@ You're ready to see if everything is working!
 2. Push and hold the "Reset" button on your MCU, and while it's held down, uncheck "Autoscroll" at the bottom of the Serial Monitor, and click the [Clear output] button. Now release the "Reset" button and the MCU will restart. 
 (TODO: add PIO instructions for allowing you to see just the first lines of the output easily.)
 
-3. The Serial Monitor output should look something like this: (TODO: Add image here.) (The screenshot below is from the Arduino IDE - the PlatformIO output will look different, but the output should be the same.)
+3. The Serial Monitor output should look something like the screenshot below. (It's from the Arduino IDE - the PlatformIO output will look different, but the output should be the same.)
+![sigksens serial monitor after successful connection](https://user-images.githubusercontent.com/15186790/44798984-e1f69f80-ab80-11e8-968d-f684da726400.png)
 
 Near the top, there are several lines that begin with "#WM". The last of those is the IP address that's been assigned to your MCU - you'll need that below.
 
@@ -142,9 +143,15 @@ The next six lines (starting with the "mDNS responder" line) all show the status
 
 Everything after that is data, from the "Local" sensor, flowing to your SignalK Node Server. It submits data once per second, so if you scroll down in the Serial Monitor, you should see a LOT of data.
 
-If everything looks OK in the Serial Monitor, the only thing left is to see if the data is making it to the SignalK Node Server. So open the SignalK Dashboard, and you should see, in the "Provider activity (deltas/second)" section, something like this: . The "ws" means this data is coming from a WebSocket connection (that's how SigkSens connects to the SignalK Node Server), and "butch" is the SignalK username through which SigkSens is logged in. The 1 is the number of new data submissions that are happening per second, and the 3 is the number of sensors that are currently reporting data (systemHz, freeMem, and uptime, from the "Local" sensor). (TODO: insert screenshot)
+If everything looks OK in the Serial Monitor, the only thing left is to see if the data is making it to the SignalK Node Server. So open the SignalK Dashboard, and you should see, in the "Provider activity (deltas/second)" section, something like this: . The "ws" means this data is coming from a WebSocket connection (that's how SigkSens connects to the SignalK Node Server), and "butch" is the SignalK username through which SigkSens is logged in. The 1 is the number of new data submissions that are happening per second, and the 3 is the number of sensors that are currently reporting data (systemHz, freeMem, and uptime, from the "Local" sensor).
+![sk dashboard](https://user-images.githubusercontent.com/15186790/44798991-e753ea00-ab80-11e8-8bfa-7ad74e74a54d.png)
 
 Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document](Add_A_Sensor.md).
+
+One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
+
+http://[your_mcu_IP_address]/index.html   Displays something like this:
+
 
 ### Stuff You May or May Not Need to Ever Do
 
