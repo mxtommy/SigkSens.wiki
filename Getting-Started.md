@@ -1,4 +1,4 @@
-This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](https://github.com/mxtommy/SigkSens/wiki/Overview). If you've been through this document already, and are now ready to add an actual sensor, [click here](Add_A_Sensor.md).
+This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](https://github.com/mxtommy/SigkSens/wiki/Overview). If you've been through this document already, and are now ready to add an actual sensor, [click here](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
 
 ### Prerequisites
 * You have the latest version of the Arduino IDE, or PlatformIO, installed and working. SigkSens currently works with either of these IDE's - you need only one of them.
@@ -147,7 +147,7 @@ Everything after that is data, from the "Local" sensor, flowing to your SignalK 
 If everything looks OK in the Serial Monitor, the only thing left is to see if the data is making it to the SignalK Node Server. So open the SignalK Dashboard, and you should see, in the "Provider activity (deltas/second)" section, something like the screenshot below . The "ws" means this data is coming from a WebSocket connection (that's how SigkSens connects to the SignalK Node Server), and "butch" is the SignalK username through which SigkSens is logged in. The 0.8 is the number of new data submissions that are happening per second, and the 3 (under "Number of Signal K Paths") is the number of sensors that are currently reporting data (systemHz, freeMem, and uptime, from the "Local" sensor).
 ![sk dashboard](https://user-images.githubusercontent.com/15186790/44798991-e753ea00-ab80-11e8-8bfa-7ad74e74a54d.png)
 
-Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document](Add_A_Sensor.md).
+Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document]().
 
 One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
 
