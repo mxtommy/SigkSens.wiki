@@ -184,4 +184,3 @@ This will erase the SSID and password of the network you have been connecting to
 TODO:
 
 - document http://10.10.0.108/index.html - which is a "live" output of the MCU's activated sensors
-- document the diff btwn a Short Button Press (1 second) and a Long Button Press (5 seconds)
