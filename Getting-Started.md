@@ -38,7 +38,7 @@ If you're new to the Arduino IDE, you may not know about libraries yet. A librar
 
 2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called Reactduino-master.zip will be downloaded there. You can close the GitHub page now.
 
-NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find a folder in the ../SigkSens/Libraries folder for each one. (TODO: Issue #37 - replace all the individual library files in the repo to only the ZIP files for each one, OR, delete all of them from the project, and leave it up to each user to find them.)
+NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find a folder in the ../SigkSens/Libraries folder for each one.
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
