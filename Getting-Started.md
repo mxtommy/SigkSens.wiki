@@ -170,21 +170,25 @@ If you've gotten this far and everything is working, you can skip the rest of th
 In each case, you run a url in a browser, from a phone / tablet / computer connected to the same network that you MCU is connected to. In the examples below, you must replace "1.2.3.4" with the IP address of your MCU. (It's displayed in the first several lines of output in the Serial Monitor whenever SigkSens starts, and you should have written it down earlier, and held onto it.)
 
 */setNewHostname*
+
 Set your MCU's hostname. Replace "myMCUname" with the name you want for your MCU. Limited to 16 characters, numbers and letters only. (This would have been set in your initial configuration, but maybe you want to change it.)
 
 example: http://1.2.3.4/setNewHostname?hostname=myMCUname
 
 */setSignalKHost*
+
 Set the IP address of the computer that your SignalK Node Server is running on (your SignalK Host). Replace "10.10.0.100" with yours. Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKHost?host=10.10.0.100
 
 */setSignalKPort*
+
 Set the HTTP Port that your SignalK Node Server is listening on. The default for SigkSens is 80, but the default for the SignalK Node Server is 3000, and yours could be either, or something else.  Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKPort?port=3000
 
 */setSignalKPath*
+
 Set the url of your SignalK Node Server, at your SignalK Host. Default is /signalk/v1/stream, and it really shouldn't be anything else, but it's possible.  Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKPath?path=/signalk/v1/stream
