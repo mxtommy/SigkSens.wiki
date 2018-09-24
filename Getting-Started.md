@@ -143,9 +143,8 @@ If you did a standard installation of SignalK, the above command line should wor
 5. Now that you have the token, you need to tell SigkSens what it is. Do this from your browser (replace 1.2.3.4 with your MCU's IP address, which you should have written down earlier):
 
    http://1.2.3.4/setSignalKToken?token=<_your token here, not in brackets or quotes or anything_>
-   example:
-
-   http://10.10.0.108/setSignalKToken?token=3kdieltjiele99trl30kkll (your actual token will be much longer)
+   
+example: http://10.10.0.108/setSignalKToken?token=3kdieltjiele99trl30kkll (your actual token will be much longer)
 
 Restart your MCU, and you should see the new token in the Serial Monitor output, shortly after the lines that begin with *WM.
 
@@ -159,11 +158,11 @@ If everything looks OK in the Serial Monitor, the only thing left is to see if t
 Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
 
 If you want to see your data in a real SignalK app, go to the Webapps menu item in the Dashboard, then select the Instrument Panel. Somewhere in it, you should find the output of your "Local" sensor:
+
 ![output in instrument panel](https://user-images.githubusercontent.com/15186790/45973429-759a7f00-c00c-11e8-95b4-ba5dbdbb74b3.png)
 
-One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
+One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server). In a browser, simply type the IP address of your MCU and hit <Enter>. It will display something like this:
 
-http://[your_mcu_IP_address]/index.html   Displays something like this:
 ![last delta page](https://user-images.githubusercontent.com/15186790/44800760-31d76580-ab85-11e8-96d1-bf8bd0a62936.png)
 
 ### Configure the MCU with the API
