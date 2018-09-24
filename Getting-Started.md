@@ -3,27 +3,28 @@ This document details the steps necessary to install SigkSens onto your ESP8266/
 ### Prerequisites
 * You have the latest version of the Arduino IDE, or PlatformIO, installed and working. SigkSens currently works with either of these IDE's - you need only one of them.
 * You have one of the fully supported MCU's listed below.
-* You have successfully installed and run at least one program on the supported MCU. Even the most basic "Blink" program is fine, as this proves that your IDE is set up correctly and your computer and the MCU can communicate with each other. If you're using the Arduino IDE, Wemos has instructions for getting the Wemos D1 / D1 mini to work in the Arduino IDE, [here](https://wiki.wemos.cc/tutorials:get_started:get_started_in_arduino).
+* You have successfully installed and run at least one program on the supported MCU. Even the most basic "Blink" program is fine, as this proves that your IDE is set up correctly and your computer and the MCU can communicate with each other. If you're using the Arduino IDE, Wemos has instructions for getting the Wemos D1 mini / mini Lite to work in the Arduino IDE, [here](https://wiki.wemos.cc/tutorials:get_started:get_started_in_arduino).
 * You have successfully installed the SignalK Node Server (probably on a Raspberry Pi), and it's currently running. If you can bring up the SignalK Dashboard, it's installed and running. [Click here for instructions for installing SignalK Node Server on a Raspberry Pi.](https://github.com/SignalK/signalk-server-node/blob/master/raspberry_pi_installation.md)
 
 ### Supported MCU's
 For now, the only fully supported MCU's are the *Wemos D1 mini* and *Wemos D1 mini Lite*. Once the installation process is fully documented for these, other boards will be added to the list as they are tested and proved to work.
 
-If you want to try the following installation on a different ESP8266/ESP8285_(1)_ board, please do._(2)_ But first, make sure the pin assignments on it are the same as on the supported boards, or change them in ../SigkSens/config.h. There are several pins and related settings you need to make in that file - read it carefully to be sure you get them all.
+If you want to try the following installation on a different ESP8266/ESP8285 _(1)_ board, please do. _(2)_ But first, make sure the pin assignments on it are the same as on the supported boards, or change them in ../SigkSens/config.h. There are several pins and related settings you need to make in that file - read it carefully to be sure you get them all.
 
 _(1) According to [this article](https://hackaday.com/2016/06/21/espressif-releases-esp8266-killer/), the ESP8285 is an ESP8266 with flash memory onboard, so it should work, too._
+
 _(2) The board must have at least 1 meg of RAM, and if you connect more than 1 sensor to it, you may need more than that._
 
 ### Installation Using Arduino IDE
-(If you're using PlatformIO, skip to [here](#installation-using-platformio)
+(If you're using PlatformIO, skip to [here](#installation-using-platformio))
 
 1. Plug the board into your computer with the USB-serial cable, then start the Arduino IDE. 
-a. Make sure you've selected the correct board: Tools - Board: Wemos D1 R2 & mini, or Wemos D1 mini Lite.
-b. Make sure the "Flash size" (Tools - Flash Size) includes some amount for SPIFFS. SPIFFS is the file system, where some of the configuration is stored. You probably won't have a choice smaller than 32K or even 64K - choose the smallest one offered, as long as it's at least 8K.
+  * a. Make sure you've selected the correct board: Tools - Board: Wemos D1 R2 & mini, or Wemos D1 mini Lite.
+  * b. Make sure the "Flash size" (Tools - Flash Size) includes some amount for SPIFFS. SPIFFS is the file system, where some of the configuration is stored. You probably won't have a choice smaller than 32K or even 64K - choose the smallest one offered, as long as it's at least 8K.
 
 2. Go to File - Preferences and see what your "Sketchbook location" is. Mine is /home/butch/Documents/Arduino/mySketches, so I'll use that for the examples in the rest of the instructions. Yours will obviously be different.
 
-3. Log into [the SigkSens repository on GitHub](https://github.com/mxtommy/SigkSens). (_These instructions will tell you how to Download, but if you know how to use the "clone" feature, that's OK, too. As long as you end up with the same files in the correctly named folders when you're done._) Click the [Clone or Download] button, then  Click "Download ZIP", and when prompted, select your Sketchbook folder. (In my example, /home/butch/Documents/Arduino/mySkethes.) When the file has been downloaded, extract / unzip it to the same folder you downloaded it to. (If you have an option to "Extract to here", choose that.)
+3. Log into [the SigkSens repository on GitHub](https://github.com/mxtommy/SigkSens). (_These instructions will tell you how to Download, but if you know how to use the "clone" feature, that's OK, too. As long as you end up with the same files in the correctly named folders when you're done._) Click the [Clone or Download] button, then  Click "Download ZIP", and when prompted, select your Sketchbook folder. (In my example, /home/butch/Documents/Arduino/mySketches.) When the file has been downloaded, extract / unzip it to the same folder you downloaded it to. (If you have an option to "Extract to here", choose that.)
 
 4. A folder called SigkSens-master should be created in your Sketchbook folder, and all of the files in the project will be extracted inside it, including files in three sub-folders: _hardware_, _Libraries_, and _SigkSens_. You should also see several individual files.
 
@@ -38,7 +39,7 @@ If you're new to the Arduino IDE, you may not know about libraries yet. A librar
 
 2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called Reactduino-master.zip will be downloaded there. You can close the GitHub page now.
 
-NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find a folder in the ../SigkSens/Libraries folder for each one.
+NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find the ZIP file fore each one in the ../SigkSens/Libraries folder.
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
@@ -69,7 +70,7 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 
 11. Click the "Upload" button (the right arrow in a circle), or select Sketch - Upload from the main menu. The compiled sketch should be copied to the board. When you see "Upload completed", you know it worked. Leave the MCU plugged into your computer - you're going to try to connect to it next.
 
-12. Hold in the Reset button on your MCU for at least three seconds, then release it.
+12. Hold in the Reset button on your MCU for at least three seconds, then release it. After a few seconds, when the reset is complete, you should see that the built-in LED on the MCU is off.
 
 13. Skip to [*Configure Network Settings*](#configure-network-settings)
 
@@ -86,17 +87,21 @@ TODO: write the instructions for PIO
 * Configure WiFi (this scans for available networks)
 * Configure WiFi (No Scan) (this one doesn't, but it has an option to do so if you need to)
 * Info (shows a bunch of technical details about your device and your network)
-* Reset (resets your wifi configuration, which you can also do [this way](#reset-wifi-configuration).
+* Reset (resets your wifi configuration, which you would need to do if you incorrectly save the SSID or password of your network)
 
-3. You probably know which network you want to connect to - it's got to be one that your SignalK Node Server has access to - so select "Configure WiFi (No Scan)". (It's faster than the one that scans.)
+3. Select either [Configure WiFi] (which will scan for available networks), or [Configure WiFi (No Scan)] (if you know the SSID of the network you want to connect to).
 
-4. Enter the SSID of the network, and the password. Enter the name you want to give your MCU - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc.
+4. On the next screen, select or enter the SSID of the network, and enter the password. Enter the name you want to give your MCU in the "hostname" field - no more than 16 characters, all letters and/or numbers. If you will have more than one MCU on your boat running SigkSens, be sure to use a descriptive name for each, like PortEngine, AftBilge, etc.
 
 ![wifi config ready to save](https://user-images.githubusercontent.com/15186790/44799015-f175e880-ab80-11e8-9d0f-25c9562c6fd5.png)
 
 5. Click "Save". The info will be saved to the memory on the MCU, and the MCU will be restarted, and attempt to login to your network with the new information.
 
-TODO: document what happens if it can't login, maybe because of an incorrect SSID or pw.
+6. The built-in LED will tell you if you did that right:
+  * No LED at all: you did something wrong - probably entered the SSID or password incorrectly. Skip to [here](#reset-wifi-configuration).
+  * Slow flashing LED (once every 2 seconds): you're connected to the network, but not your SignalK Node Server. Make sure the Node Server is running (try to bring up the SignalK Dashboard). If it is, it could be a configuration that will be revealed below.
+  * Rapidly flashing LED (2 1/2 flashes per second): you're connected to the network, and to the SignalK Node Server, but no data is flowing from the MCU. This is likely because you haven't enabled any sensors in config.h.
+  * Irregularly flashing LED (like a dash-dash-dot in Morse Code): you're connected to the network and the Server, and data is flowing from the MCU. (Not necessarily all the way to the Server, though.)
 
 ### First Test
 You're ready to see if everything is working! 
@@ -109,60 +114,60 @@ You're ready to see if everything is working!
 3. The Serial Monitor output should look something like the screenshot below. (It's from the Arduino IDE - the PlatformIO output will look different, but the output should be the same.)
 ![sigksens serial monitor after successful connection](https://user-images.githubusercontent.com/15186790/44798984-e1f69f80-ab80-11e8-968d-f684da726400.png)
 
-Near the top, there are several lines that begin with "#WM". The last of those is the IP address that's been assigned to your MCU - you'll need that below.
+Near the top, there are several lines that begin with "#WM". The last of those is the IP address that's been assigned to your MCU. Write it down - you'll need it below and at various times in the future.
 
-Look at the following lines in your output:
-* hostname - this is the hostname for your MCU, that you set in ["Configure Network Settings"](#configure-network-settings).
-* signalKHost - this should be the IP address of your SignalK Node Server, which was automatically discovered by mDNS at startup of the MCU. If yours is blank, see below. (TODO: Resolve this with mxtommy - is it blank if it hasn't been manually configured?)
-* signalKPort - this should be 80, or 3000, or whatever other port you configured your SignalK Node Server to use. It was detected automatically by mDNS at startup of the MCU. If you know your SignalK Node Server's HTTP Port is something other than what you're seeing, see below. (TODO: Resolve with mxtommy.)
-* signalKPath - defaults to /signalk/v1/stream, and should probably never be any different, unless you've done a non-standard installation of SignalK Node Server.
-* signalKToken - this will be blank (two empty quotes) at this point, since you haven't configured it yet.
+In the serial monitor, scroll down below the data that's visible in the screenshot, and you'll see some lines that look like this:
 
-If any of the above don't appear to be set correctly, you can configure each of them manually. This would happen if mDNS isn't able to automatically detect everything properly, or if you simply want to change the hostname of your MCU. See the section below "Configure the MCU with the API". 
+```
+mDNS responder started at WemosD1Lite
+Starting SSDP...
+starting webserver
+Found server with IP/Port: 192.168.10.58:3000
+Websocket client starting!
+Ready!
+[WSc] Connected to url: /signalk/v1/stream
+```
+This tells you that your SignalK Node Server:
+* is at 192.168.10.58 (the IP address of your Raspberry Pi, probably)
+* is using Port 3000
+* is at /signalk/v1/stream on the server
 
-4. You need to request a security token from the SK node server, and then tell SigkSens what that token is. From a command line on the computer running your SK node server, enter:
+More important, it tells you that SigkSens was able to find and connect to SignalK! But SignalK won't accept data from SigkSens until it passes in a Security Token, which it doesn't yet have.
+
+4. You need to request a security token from the Signalk Node Server, and then tell SigkSens what that token is. From a command line on the computer running your SignalK, enter:
 
    signalk-generate-token -u _yourSignalKusername_ -e "99y" -s ./.signalk/security.json
 
-Now, the trick is to get the correct path to the security.json file. It's in the .signalk directory, which is typically a directory under your "user" directory in Linux, but I'm not sure where you'll find it on your computer. Basically, make the last parameter in this command line be the full path to the _security.json_, and you should be good. The result will be a really, really long text string made of all kinds of characters. That's your "token". "99y" is for "99 years" - so you don't have to worry about it again.
+If you did a standard installation of SignalK, the above command line should work, as soon as you change _yourSignalKusername_ to whatever your SignalK username actually is. The result will be a really, really long text string made of all kinds of characters. That's your "token". "99y" is for "99 years" - so you don't have to worry about it again.
  
-5. Now that you have the token, you need to tell SigkSens what it is. Do this from your browser (replace 1.2.3.4 with your MCU's IP address, which is displayed in the first several lines of the Serial Monitor output each time SigkSens restarts):
+5. Now that you have the token, you need to tell SigkSens what it is. Do this from your browser (replace 1.2.3.4 with your MCU's IP address, which you should have written down earlier):
 
    http://1.2.3.4/setSignalKToken?token=<_your token here, not in brackets or quotes or anything_>
    example:
+
    http://10.10.0.108/setSignalKToken?token=3kdieltjiele99trl30kkll (your actual token will be much longer)
 
-Restart your MCU, and you should see the new token in the Serial Monitor output, as part of the logging in messages described above.
+Restart your MCU, and you should see the new token in the Serial Monitor output, shortly after the lines that begin with *WM.
 
-6. (TODO: Resolve this with mxtommy) SK node server defaults to HTTP port 3000, but SigkSens defaults to 80. These have to be the same. If mDNS ran properly on your MCU, it would have found the HTTP port used by SK node server, and would have set that in SigkSens. But if you have any suspicion that SigkSens is not using the same HTTP port as SK node server, you can set it manually in SigkSens with:
-
-   http://[your_mcu_ip_address]/setSignalKPort?port=3000   (or whatever port your SK Node Server is listening to for HTTP)
-
-The entire "sensors" section should look just like it does in the screenshot above, except for the three "value" numbers. Those are from the "Local" sensor, which isn't a sensor at all. Rather, it's data from your MCU (the clock speed of the processor, the amount of free memory at the moment, and the number of seconds since the last reset), formatted like it's data from an actual sensor. It's always there, and always on, so you always have some data flowing for testing purpsoses.
-
-The next six lines (starting with the "mDNS responder" line) all show the status of the startup of SigkSens. The last line of status reporting is the one that starts with "[WSc] Connected to url: /signalk/v1/stream?subscribe=none" shows you that your MCU has connected to your SignalK Node Server.
+6. Back to the Serial Monitor output: the entire "sensors" section should look just like it does in the screenshot above, except for the three "value" numbers. Those are from the "Local" sensor, which isn't a sensor at all. Rather, it's data from your MCU (the clock speed of the processor, the amount of free memory at the moment, and the number of seconds since the last reset), formatted like it's data from an actual sensor. It's always there, and always on, so you always have some data flowing for testing purpsoses. (If you really don't want it, comment out the `#define ENABLE_SYSTEMHZ` line in config.h.)
 
 Everything after that is data, from the "Local" sensor, flowing to your SignalK Node Server. It submits data once per second, so if you scroll down in the Serial Monitor, you should see a LOT of data.
 
 If everything looks OK in the Serial Monitor, the only thing left is to see if the data is making it to the SignalK Node Server. So open the SignalK Dashboard, and you should see, in the "Provider activity (deltas/second)" section, something like the screenshot below . The "ws" means this data is coming from a WebSocket connection (that's how SigkSens connects to the SignalK Node Server), and "butch" is the SignalK username through which SigkSens is logged in. The 0.8 is the number of new data submissions that are happening per second, and the 3 (under "Number of Signal K Paths") is the number of sensors that are currently reporting data (systemHz, freeMem, and uptime, from the "Local" sensor).
 ![sk dashboard](https://user-images.githubusercontent.com/15186790/44798991-e753ea00-ab80-11e8-8bfa-7ad74e74a54d.png)
 
-Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document]().
+Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
 
 One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
 
 http://[your_mcu_IP_address]/index.html   Displays something like this:
 ![last delta page](https://user-images.githubusercontent.com/15186790/44800760-31d76580-ab85-11e8-96d1-bf8bd0a62936.png)
 
-### Stuff You May or May Not Need to Ever Do
-
-The rest of this document covers some things you may need to know how to do to get your MCU talking to your SignalK Node Server, or to change some of your configuration later. If you've gotten this far and everything is working, you can skip it.
-
 ### Configure the MCU with the API
 
-Hopefully you won't have to do any of this, but if any of the settings aren't correct in the Serial Monitor output, you will. No worries: it's simple, and should have to be done only once for each MCU, unless you make changes to your setup that aren't detected automatically.
+If you've gotten this far and everything is working, you can skip the rest of this document and go right to the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor). But if any of the settings aren't correct in the Serial Monitor output, you will. No worries: it's simple, and should have to be done only once for each MCU, unless you make changes to your setup that aren't detected automatically.
 
-In each case, you run a url in a browser, from a phone / tablet / computer connected to the same network that you MCU is connected to. In the examples below, you must replace "1.2.3.4" with the IP address of your MCU. (It's displayed in the first several lines of output in the Serial Monitor whenever SigkSens starts.)
+In each case, you run a url in a browser, from a phone / tablet / computer connected to the same network that you MCU is connected to. In the examples below, you must replace "1.2.3.4" with the IP address of your MCU. (It's displayed in the first several lines of output in the Serial Monitor whenever SigkSens starts, and you should have written it down earlier, and held onto it.)
 
 */setNewHostname*
 Set your MCU's hostname. Replace "myMCUname" with the name you want for your MCU. Limited to 16 characters, numbers and letters only. (This would have been set in your initial configuration, but maybe you want to change it.)
@@ -170,17 +175,17 @@ Set your MCU's hostname. Replace "myMCUname" with the name you want for your MCU
 example: http://1.2.3.4/setNewHostname?hostname=myMCUname
 
 */setSignalKHost*
-Set the IP address of the computer that your SignalK Node Server is running on (your SignalK Host). Replace "10.10.0.100" with yours.
+Set the IP address of the computer that your SignalK Node Server is running on (your SignalK Host). Replace "10.10.0.100" with yours. Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKHost?host=10.10.0.100
 
 */setSignalKPort*
-Set the HTTP Port that your SignalK Node Server is listening on. The default for SigkSens is 80, but the default for the SignalK Node Server is 3000, and yours could be either, or something else.
+Set the HTTP Port that your SignalK Node Server is listening on. The default for SigkSens is 80, but the default for the SignalK Node Server is 3000, and yours could be either, or something else.  Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKPort?port=3000
 
 */setSignalKPath*
-Set the url of your SignalK Node Server, at your SignalK Host. Default is /signalk/v1/stream, and it really shouldn't be anything else, but it's possible.
+Set the url of your SignalK Node Server, at your SignalK Host. Default is /signalk/v1/stream, and it really shouldn't be anything else, but it's possible.  Necessary only if mDNS isn't working properly.
 
 example: http://1.2.3.4/setSignalKPath?path=/signalk/v1/stream
 
@@ -188,7 +193,6 @@ example: http://1.2.3.4/setSignalKPath?path=/signalk/v1/stream
 
 For any number of reasons, you may want to reset the wifi configuration of your MCU. The most likely reason is that you've changed the SSID or password of the wifi network you want it to connect to. From any phone / tablet / computer connected to the same network as your MCU, run this in a browser:
 
-http://1.2.3.4/resetConfig    (replace 1.2.3.4 with the IP addres of your MCU)
+http://1.2.3.4/resetConfig
 
 This will erase the SSID and password of the network you have been connecting to, as well as the hostname of your MCU. If you use the hostname in any other program, be sure to write down the name before you do the reset, so you can re-enter it exactly the same as before. It will also restart the MCU in AP (access point) mode, with the network named "Unconfigured Sensor". See ["Configure Network Settings"](#configure-network-settings) for what to do next.
-
