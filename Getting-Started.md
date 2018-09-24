@@ -165,7 +165,7 @@ http://[your_mcu_IP_address]/index.html   Displays something like this:
 
 ### Configure the MCU with the API
 
-If you've gotten this far and everything is working, you can skip the rest of this document and go right to the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor). But if any of the settings aren't correct in the Serial Monitor output, you will. No worries: it's simple, and should have to be done only once for each MCU, unless you make changes to your setup that aren't detected automatically.
+If you've gotten this far and everything is working, you can skip the rest of this document and go right to the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor). But if any of the settings aren't correct in the Serial Monitor output, you'll have to do one or more of these things. No worries: it's simple, and should have to be done only once for each MCU, unless you make changes to your setup that aren't detected automatically.
 
 In each case, you run a url in a browser, from a phone / tablet / computer connected to the same network that you MCU is connected to. In the examples below, you must replace "1.2.3.4" with the IP address of your MCU. (It's displayed in the first several lines of output in the Serial Monitor whenever SigkSens starts, and you should have written it down earlier, and held onto it.)
 
