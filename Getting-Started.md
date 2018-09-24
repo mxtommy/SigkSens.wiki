@@ -99,8 +99,8 @@ TODO: write the instructions for PIO
 
 6. The built-in LED will tell you if you did that right:
   * No LED at all: you did something wrong - probably entered the SSID or password incorrectly. Since the MCU can't connect to a network, it will restart and enter Access Point mode, and you can start again at step 1 above.
-  * Slow flashing LED (once every 2 seconds): you're connected to the network, but not your SignalK Node Server. Make sure the Node Server is running (try to bring up the SignalK Dashboard). If it is, it could be a configuration that will be revealed below.
-  * Rapidly flashing LED (2 1/2 flashes per second): you're connected to the network, and to the SignalK Node Server, but no data is flowing from the MCU. This is likely because you haven't enabled any sensors in config.h.
+  * Slow flashing LED (once every 2 seconds): you're connected to the network, but not your SignalK Node Server. Make sure the Node Server is running (try to bring up the SignalK Dashboard). If it is, it could be a configuration issue that will be revealed below.
+  * Rapidly flashing LED (2 1/2 flashes per second): you're connected to the network, and to the SignalK Node Server, but no data is flowing from the MCU. This is likely because you haven't enabled any sensors in config.h. The "Local" sensor is enabled by default - did you disable it?
   * Irregularly flashing LED (like a dash-dash-dot in Morse Code): you're connected to the network and the Server, and data is flowing from the MCU. (Not necessarily all the way to the Server, though.)
 
 ### First Test
