@@ -158,6 +158,9 @@ If everything looks OK in the Serial Monitor, the only thing left is to see if t
 
 Congratulations! Your MCU is sending data to your SignalK Node Server, and the Node Server is displaying it! That's pretty much everything you could want SigkSens to do for you, isn't it? Well, except for reporting _actual_ data from _actual_ sensors. And that's covered in the [Add A Sensor document](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
 
+If you want to see your data in a real SignalK app, go to the Webapps menu item in the Dashboard, then select the Instrument Panel. Somewhere in it, you should find the output of your "Local" sensor:
+![output in instrument panel](https://user-images.githubusercontent.com/15186790/45973429-759a7f00-c00c-11e8-95b4-ba5dbdbb74b3.png)
+
 One last thing. Here's a quick way to see what your MCU is doing at any time (what data it's sending, or at least trying to send, to the SignalK Node Server):
 
 http://[your_mcu_IP_address]/index.html   Displays something like this:
