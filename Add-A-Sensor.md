@@ -55,7 +55,7 @@ You set parameters by simply running a long URL in your browser. This is how you
 | 5   | bmp280     | 0x77     | Barometric pressure        |
 | 6   | ads1115    | 0x48     | 16 bit 4 channel ADC       |
 | 7   | analogIn   | A0       | MCU's built-in 10 bit ADC  |
-| 8   | digitalOut | _Note 3_   | Digital output pins        |
+| 8   | digitalOut | OUT1 or OUT1 (see _Note 3_)   | Digital output pins        |
 
 _Note 1:_ By default, you can connect one or two digitalIn sensors, to GPIO pins 14 and 12 on the MCU. The Address of pin 14 for this purpose is *D1*, and for pin 12, it's *D2*. (You can connect more than two, but doing so requires modification to the "Digital input pins" section of config.h.)
 
