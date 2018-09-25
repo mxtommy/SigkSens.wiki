@@ -33,15 +33,15 @@ Each time SigkSens starts, it scans the i2c and the 1-Wire bus for any recognize
 
 Each sensor discovered will have a type and an address. The type is a numeric value that identifies what type of sensor it is. The address tells SigkSens where (in memory) to look for the data, including differentiating multiple sensors of the same type. See table below.
 
-Each sensor has one or more _attributes_, which represent the data the sensor can send to SignalK. For example, a 1-Wire temperature sensor has only one attribute: **tempK** (temperature in degrees Kelvin), but an SHT30 sensor has two attributes: **tempK**, and **humidity**. These are defined by SigkSens depending on sensor type. Each attribute does have three _parameters_, which you configure: _path_, _scale_, and _offset_.
+Each sensor has one or more _attributes_, which represent the data the sensor can send to SignalK. For example, a 1-Wire temperature sensor has only one attribute: **tempK** (temperature in degrees Kelvin), but an SHT30 sensor has two attributes: **tempK**, and **humidity**. These are defined by SigkSens depending on sensor type. Each attribute has three _parameters_, which you configure: _path_, _scale_, and _offset_.
 
 * _path_ is what identifies the data to each Consumer of SignalK data. For example, the path for the data collected by a temperature sensor on your flybridge might be "environment.outside.temperature", but a temperature sensor in your engine room might be "environment.inside.engineRoom.temperature". Without a _path_, the data would be meaningless, therefore, if the _path_ isn't set for a particular attribute, it won't even be submitted to SignalK.
 
 * _scale_ and _offset_ are optional, and are used to correct the sensor's raw data before it's sent to SignalK. _Scale_ will be multiplied by the raw value from the sensor: for example, 1.03. _Offset_ is added to the result of (raw value from sensor x _scale_). It can be a positive or negative number: 3.4, -0.83, etc. _Scale_ defaults to 1.0 and _offset_ defaults to 0.0, so if you don't set them, they have no impact on your raw numbers.
 
-You set parameters by simply typing a long URL into your browser. This is how you might set all three parameters for your flybridge temperature sensor:
+You set parameters by simply running a long URL in your browser. This is how you might set all three parameters for your flybridge temperature sensor:
 
-http://192.168.2.2/setSensorAttr?address=0x42&attrName=tempK&path=environment.outside.temp&scale=1.03&offset=-0.83 
+```http://192.168.2.2/setSensorAttr?address=0x42&attrName=tempK&path=environment.outside.temp&scale=1.03&offset=-0.83```
 
 ### Sensor Types
 
