@@ -196,19 +196,6 @@ Required HTTP parameters:
 
 ```http://1.2.3.4/setSensorAttr?address=0x45&attrName=tempK&path=environment.outside.temp&scale=1.02&offset=3.6```
 
-**/setTimerDelay**
-Changes the amount of time between SignalK deltas (in ms).
-
-Required HTTP parameters:
-
-* timer: name of the timer to change. Can be _deltaDelay_ or _ads1115Read_.
-
-* delay: new value in ms (1 second = 1000ms).
-
-/setTimerDelay example: this will calculate and submit deltas to the SignalK Node Server every 500 ms:
-
-`http://1.2.3.4/setTimerDelay?timer=deltaDelay&delay=500`
-
 **/setNewHostname**
 This command sets a new hostname for the MCU. Note that this causes the MCU to reboot!
 
