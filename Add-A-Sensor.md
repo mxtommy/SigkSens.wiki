@@ -265,6 +265,7 @@ The connection is very simple: all you need is the MCU, the sensor, and a 4.7K r
 
 
 2. In config.h, change the line:
+
 ```//#define ENABLE_ONEWIRE```
 
 to
