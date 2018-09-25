@@ -48,7 +48,7 @@ You set parameters by simply running a long URL in your browser. This is how you
 | ID  | Type       | Address  | Description                |
 | --- | ---------- | -------- | ---------------------------|
 | 0   | local      | Local    | MCU info, for testing      |
-| 1   | digitalIn  | _Note 1_   | Digital inputs (state/hz)  |
+| 1   | digitalIn  | D1 or D2 (see _Note 1_)   | Digital inputs (state/hz)  |
 | 2   | oneWire    | _Note 2_   | 1-Wire temperature probe   |
 | 3   | sht30      | 0x45     | Temperature and humidity   |
 | 4   | mpu925x    | 0x68     | 9 axis IMU                 |
@@ -68,6 +68,7 @@ _Note 3:_ By default, you can connect one or two digitalOut "sensors", to GPIO p
 Several of the supported sensors communicate with the MCU through i2c. (If you're not familiar with i2c, the first section of [this article](https://cmuphyscomp.github.io/60-223-f16/exercises/Arduino/I2C-sensor/index.html) has a good introduction to it.) SigkSens communicates with them as follows. At every MCU startup, the i2c bus is scanned for attached sensors at the addresses detailed in the table above. If a sensor is found, it's stored in the configuration, and its output is then available to be sent to SignalK (if you've set the Path for the particular sensor and value). Many i2c sensors can output their values on different addresses. SigkSens uses the most common default address for each sensor type, but your particular sensor may use one of the other available addresses. In that case, you need to change the address on the sensor: see the Data Sheet for your sensor for details.
 
 **Local**
+
 This sensor is useful for debugging. It outputs some information about the MCU, but more important, it allows you to see that data is flowing from the MCU to the Serial Monitor and to SignalK, even when you don't have an actual sensor connected.
 
 | Attribute Name | Description                                        |
@@ -77,6 +78,7 @@ This sensor is useful for debugging. It outputs some information about the MCU, 
 | uptime         | Time since the last MCU reboot (in seconds)        |
 
 **Digital In**
+
 This sensor is used to get data from digital input pins on the MCU. You can see the current state of the pin (high or low) and/or the frequency of state change (useful for counting RPM, for example), and/or the number of times the state has changed since the last reboot. The "state" attribute sends 1 update per _deltaTimer_ period, and also immediately on state change. Consider carefully what info you really need, and configure only that / those attributes. For example, you don't need "state" nor "count" to calculate RPM - only "freq". Both "freq" and "count" output the total number of times the pin status has changed, so if the pin is low at startup, then it goes high, then back low - that's two changes. Be sure to factor that into whatever you're measuring by using the appropriate value for _scale_.
 
 | Attribute Name | Description                                                          |
@@ -86,6 +88,7 @@ This sensor is used to get data from digital input pins on the MCU. You can see 
 | count	         | Raw count of state changes since the last time the MCU was restarted |
 
 **1-Wire Temperature**
+
 Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. All must be connected to the same GPIO pin (13).
 
 | Attribute Name | Description                  |
@@ -93,6 +96,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 | tempK          | Tempurature (degrees Kelvin) |
 
 **SHT30 Temperature and Humidity**
+
 * This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite).
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
@@ -102,6 +106,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 | humidity       | Humidity (percent: 0-100)    |
 
 **Mpu925x 9-Axis IMU**
+
 * This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite). It also uses an interrupt pin: D6/GPIO12 on the Mini and Mini Lite.
 * SigkSens runs a sensor fusing algorithm to try to get usable output from the MPU925x. The onboard DSP is only a 6-axis fusion algorithm, so in order to fuse the magnetometer data as well we use our own fusion. Sensor MUST be calibrated in order to be useful! See instructions for calibration [here](#mpu925x-calibration).
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
@@ -115,6 +120,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 | filterRate     | Number of times the sensor integration filter ran in one second (useful for troublehooting) |
 
 **BMP280 Barometric Pressure and Temperature**
+
 * This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite). 
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
@@ -124,6 +130,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 | Pa             | Barometric pressure (Pascals) |
 
 **ADS1115 4 x 16-bit ADC**
+
 * This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite).
 * In order to smooth data, many reads per second are taken, and are smoothed with a simple exponent filter. (Readings are taken only if the _path_ is set.) Updates are sent on _deltaTimer_ interval. Use _scale_ and _offset_ to convert millivolts to final value if needed.
 
@@ -139,6 +146,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 (TODO: give an example of how the ADS115 could be used for something other than measuring voltage.)
 
 **Analog 10-bit ADC**
+
 Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite). Similar to ADS1115 with an exponential filter to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
 
 | Attribute Name | Description                           |
@@ -148,6 +156,7 @@ Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and M
 Usage: /setSensorAttr?address=A0&attrName=a0&path=
 
 **Digital Output**
+
 Use to control the world! For example, connect to a relay to power a really loud alarm buzzer. This is a work in progress. It also requires PUT support in the SignalK Node Server to work, which has not been released into NPM at this time. The MCU will report the current state of the output to the path set. It will also listen for PUT requests to that Signalk path.
 
 Output pins can be defined in config.h Defaults to pins D0/GPIO16 and D8/GPIO15 on the Wemos D1 Mini and Mini Lite.
