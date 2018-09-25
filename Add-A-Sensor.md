@@ -159,7 +159,7 @@ Usage: /setSensorAttr?address=A0&attrName=a0&path=
 
 Use to control the world! For example, connect to a relay to power a really loud alarm buzzer. This is a work in progress. It also requires PUT support in the SignalK Node Server to work, which has not been released into NPM at this time. The MCU will report the current state of the output to the path set. It will also listen for PUT requests to that Signalk path.
 
-Output pins can be defined in config.h Defaults to pins D0/GPIO16 and D8/GPIO15 on the Wemos D1 Mini and Mini Lite.
+Output pins can be defined in config.h. Defaults to pins D0/GPIO16 and D8/GPIO15 on the Wemos D1 Mini and Mini Lite.
 
 | Attribute Name | Description                                                                   |
 | -------------- | ----------------------------------------------------------------------------- |
@@ -375,3 +375,7 @@ In your browser, run:
 2. Standing in the center of a room, at least 5 feet away from anything electric or magnetic or metallic, rotate the sensor in every direction through all three axis. Do this for at least 20 seconds.
 
 3. Finish the calibration by running `http://1.2.3.4/mpuCalMagStop` in your browser. This saves the generated calibration and puts the MPU back into normal mode.
+
+TODO:
+ - find and fix all references to deltaTimer - it's no longer used.
+ - find all TODO items throughout the doc.
