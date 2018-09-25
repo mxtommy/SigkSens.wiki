@@ -1,3 +1,5 @@
+todo: look for all IP addresses and make sure they're 1.2.3.4
+
 After you have SigkSens working with the test sensors, as documented in [Getting Started](https://github.com/mxtommy/SigkSens/wiki/Getting-Started), it's time to start adding actual sensors. This document describes in detail how to do that. We'll start by describing how sensors are enabled and configured, then give the details of all the available types of sensors, and finish with the step-by-step procedure for adding a sensor.
 
 ### Enabling and Configuring Sensors
@@ -304,7 +306,29 @@ And if you bring up the SignalK Instrument Panel, you should see a new display f
 
 ### Sensor Configuration Example 2: DigitalIn
 
-TODO: write this example.
+The second and final example will be a tachometer for the main engine, based on an infrared transmitter / receiver. The example doesn't have a lot of details.
+
+1. Physically connect the sensor to the MCU, and attach a small patch of reflective tape on the engine's harmonic balancer.
+
+2. Enable DIGITALIN in config.h.
+
+3. Compile and upload to the MCU.
+
+4. Set the "freq" attribute of the digitalIn sensor:
+
+http://1.2.3.4/setSensorAttr?address=D1?attrName=freq&path=propulsion.mainEngine.revolutions?scale=150
+
+  * D1 comes from the Sensor Types Table.
+  * Scale is calculated as follows: since "freq" is reported every SLOW_LOOP_DELAY period (200ms), that's 5 times per second. Multiply by 60 to reflect 1 minute's worth. Divide by 2, because "freq" counts state changes, and there are 2 per revolution. So 5 x 60 / 2 = 150. Multiplying the value of "freq" by 150 will give the engine's RPM.
+  * Offset isn't needed.
+
+5. The MCU will restart when you run /setSensorAttr, and when it comes back up, it will start outputting the main engine's RPM to SignalK as propulsion.mainEngine.revolutions.
+
+### Summary
+
+At this point, you should be able to add any of the supported sensors on your own, figuring out all the details from what has been written above, and your sensor's Datasheet. Follow the general steps in the DigitalIn example for each one.
+
+If you have issues, try reaching the developers at https://signalk-dev.slack.com, in the #sensors Channel.
 
 ### MPU925X Calibration
 
