@@ -7,8 +7,8 @@ By default, the only sensor that's enabled is the "Local" sensor, which isn't a 
 1. Physically connect it to your MCU, to the appropriate pins, with any necessary resistors, etc. That's not covered by the SigkSens documentation.
 
 2. Enable the type of sensor in the config.h file (which is located in the same folder as the main SigkSens .ino or .cpp file). Edit the file, and near the top, you'll see this:
-
-```// Sensors
+```
+// Sensors
 
 #define ENABLE_SYSTEMHZ
 //#define ENABLE_DIGITALIN
