@@ -263,6 +263,7 @@ The connection is very simple: all you need is the MCU, the sensor, and a 4.7K r
 
 ![ds18b20 hookup diagram](https://user-images.githubusercontent.com/15186790/46019410-f8bde280-c0a9-11e8-9609-f47f2c8cef31.jpg)
 
+
 2. In config.h, change the line:
 ```//#define ENABLE_ONEWIRE```
 to
