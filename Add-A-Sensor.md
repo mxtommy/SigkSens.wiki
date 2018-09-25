@@ -174,7 +174,7 @@ There's a very simple API used to get information or set parameters. All request
 
 Returns a list of all global configuration data, and sensors and their configuration. Output looks like this:
 ```
-{"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"10.10.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
+{"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"192.168.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
 ```
 Usage: http://1.2.3.4/getSensorInfo
 
@@ -294,7 +294,7 @@ to get the address of the sensor. One of the lines of output will look something
 The address, in this case (because it's 1-Wire sensor) is a really big number (because every 1-Wire sensor manufactured has a unique address!): 28:02:45:2A:00:00:80:AC. SigkSens knows it's a 1-Wire sensor, so it shows the type is 2, and that means it has only one attribute, named "tempK". The signalKPath is still blank, because you haven't set it yet, and it won't output any value until you set the path.
 
 6. Set the path, so data will be output. In a browser, run:
-http://10.10.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&path=environment.outside.temp
+http://192.168.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&path=environment.outside.temp
 
 The example uses _environment.outside.temp_ for the path. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, including the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
 
