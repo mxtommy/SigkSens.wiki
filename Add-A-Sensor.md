@@ -300,7 +300,7 @@ The address, in this case (because it's 1-Wire sensor) is a really big number (b
 6. Set the path, so data will be output. In a browser, run:
 http://10.10.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&path=environment.outside.temp
 
-I chose environment.outside.temp for the path as an example. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, including the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
+The example uses _environment.outside.temp_ for the path. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, including the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
 
 Running setSensorAttr will cause the MCU to restart, and then it should start outputting the data from your new sensor. The quickest way to see it is to run `http://1.2.3.4` in your browser (changing "1.2.3.4" to the actual IP address of your MCU, of course).
 
