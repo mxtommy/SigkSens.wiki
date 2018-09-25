@@ -282,10 +282,12 @@ to
 3. Compile and upload the program to the MCU.
 
 4. Open the Serial Monitor, turn off auto-scroll, then push the restart button on the MCU, so you can see all the startup output. You'll see a few lines that refer to 1-Wire:
-```1Wire Device precision currently: 9 setting to 10 Done!
+```
+1Wire Device precision currently: 9 setting to 10 Done!
 Starting oneWire scanning timer at: 30000ms
 Scanning OneWire Bus
-Ready!```
+Ready!
+```
 
 This tells you that your 1-Wire sensor was found, and should be ready to be configured. (TODO: suggest to mxtommy that the address of the sensor be shown when it's found, so you don't have to run getSensorInfo)
 
@@ -293,7 +295,9 @@ This tells you that your 1-Wire sensor was found, and should be ready to be conf
 http://1.2.3.4/getSensorInfo
 
 to get the address of the sensor. One of the lines of output will look something like this:
-```{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"","value":""}]}```
+```
+{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"","value":""}]}
+```
 
 The address, in this case (because it's 1-Wire sensor) is a really big number (because every 1-Wire sensor manufactured has a unique address!): 28:02:45:2A:00:00:80:AC. SigkSens knows it's a 1-Wire sensor, so it shows the type is 2, and that means it has only one attribute, named "tempK". The signalKPath is still blank, because you haven't set it yet, and it won't output any value until you set the path.
 
@@ -342,6 +346,7 @@ Running setSensorAttr will cause the MCU to restart, and then it should start ou
   ]
 }
 ```
+
 And if you bring up the SignalK Instrument Panel, you should see a new display for the new sensor:
 
 TODO: insert screenshot here (already saved).
@@ -361,12 +366,12 @@ If there's an MPU925X 9-axis IMU connected, it must be calibrated following thes
 Keep the sensor completely still and as level as you can make it - this tells the sensor what "level" is.
 
 In your browser, run:
-http://1.2.3.4/mpuCalAccelGyro - there are no parameters. After a couple of seconds calibration will be done.
+`http://1.2.3.4/mpuCalAccelGyro` - there are no parameters. After a couple of seconds calibration will be done.
 
 **Magnetometer Calibration**
 
-1. Start calibration by running http://1.2.3.4/mpuCalMagStart in your browser. (No MPU data will be sent to SignalK during this calibration.)
+1. Start calibration by running `http://1.2.3.4/mpuCalMagStart` in your browser. No MPU data will be sent to SignalK during this calibration.
 
-2. Standing in the center of a room, at least 5 feet away for anything electric or magnetic or metallic, rotate the sensor in every direction through all three axis. Do this for at least 20 seconds.
+2. Standing in the center of a room, at least 5 feet away from anything electric or magnetic or metallic, rotate the sensor in every direction through all three axis. Do this for at least 20 seconds.
 
-3. Finish the calibration by running http://1.2.3.4/mpuCalMagStop in your browser. This saves the generated calibration and puts the MPU back into normal mode.
+3. Finish the calibration by running `http://1.2.3.4/mpuCalMagStop` in your browser. This saves the generated calibration and puts the MPU back into normal mode.
