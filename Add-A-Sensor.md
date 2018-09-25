@@ -79,15 +79,13 @@ This sensor is useful for debugging. It outputs some information about the MCU, 
 
 **Digital In**
 
-This sensor is used to get data from digital input pins on the MCU. You can see the current state of the pin (high or low) and/or the frequency of state change (useful for counting RPM, for example), and/or the number of times the state has changed since the last reboot. The "state" attribute sends 1 update per _SLOW_LOOP_DELAY_ period, and also immediately on state change. (SLOW_LOOP_DELAY is 200ms by default. It can be changed in config.h, but it's used for other purposes besides this, so don't change it unless you fully understand the implications.)
-
-Consider carefully what info you really need, and configure only that / those attributes. For example, you don't need "state" nor "count" to calculate RPM - only "freq". Both "freq" and "count" output the total number of times the pin status has changed, so if the pin is low at startup, then it goes high, then back low - that's two changes. Be sure to factor that into whatever you're measuring by using the appropriate value for _scale_.
+This sensor is used to get state change data from digital input pins on the MCU.
 
 | Attribute Name | Description                                                          |
 | -------------- | -------------------------------------------------------------------- |
-| state          | Current status of pin: high or low                                   |
-| freq           | Number of state changes in the last SLOW_LOOP_DELAY period           |
-| count	         | Raw count of state changes since the last time the MCU was restarted |
+| state          | Current status of pin: LOW or HIGH                                   |
+| freq           | Number of LOW->HIGH changes in the past 1 second              |
+| count	         | Total LOW->HIGH changes since the last time the MCU was restarted |
 
 **1-Wire Temperature**
 
@@ -134,7 +132,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 **ADS1115 4 x 16-bit ADC**
 
 * This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite).
-* In order to smooth data, many reads per second are taken, and are smoothed with a simple exponent filter. (Readings are taken only if the _path_ is set.) Updates are sent every _SLOW_LOOP_DELAY_ ms. Use _scale_ and _offset_ to convert millivolts to final value if needed. (SLOW_LOOP_DELAY is 200ms by default. It can be changed in config.h, but it's used for other purposes besides this, so don't change it unless you fully understand the implications.)
+* In order to smooth data, many reads per second are taken, and are smoothed with a simple exponent filter. (Readings are taken only if the _path_ is set.) Updates are sent every _SLOW_LOOP_DELAY_ ms. Use _scale_ and _offset_ to convert millivolts to your desired final value if needed. (SLOW_LOOP_DELAY is 200ms by default. It can be changed in config.h, but it's used for other purposes besides this, so don't change it unless you fully understand the implications.)
 
 | Attribute Name | Description                                              |
 | -------------- | -------------------------------------------------------- |
@@ -314,11 +312,10 @@ The second and final example will be a tachometer for the main engine, based on 
 
 4. Set the "freq" attribute of the digitalIn sensor:
 
-http://1.2.3.4/setSensorAttr?address=D1?attrName=freq&path=propulsion.mainEngine.revolutions?scale=150
+http://1.2.3.4/setSensorAttr?address=D1?attrName=freq&path=propulsion.mainEngine.revolutions?scale=0.5
 
   * D1 comes from the Sensor Types Table.
-  * Scale is calculated as follows: since "freq" is reported every SLOW_LOOP_DELAY period (200ms), that's 5 times per second. Multiply by 60 to reflect 1 minute's worth. Divide by 2, because "freq" counts state changes, and there are 2 per revolution. So 5 x 60 / 2 = 150. Multiplying the value of "freq" by 150 will give the engine's RPM.
-  * Offset isn't needed.
+  * Scale and offset aren't needed, since "revolutions" in SignalK is "revolutions per second, and that's what "freq" outputs.
 
 5. The MCU will restart when you run /setSensorAttr, and when it comes back up, it will start outputting the main engine's RPM to SignalK as propulsion.mainEngine.revolutions.
 
