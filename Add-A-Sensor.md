@@ -302,46 +302,7 @@ http://10.10.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&pa
 
 I chose environment.outside.temp for the path as an example. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, including the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
 
-Running setSensorAttr will cause the MCU to restart, and then it should start outputting the data from your new sensor. The quickest way to see it is to run `http://1.2.3.4` in your browser (changing "1.2.3.4" to the actual IP address of your MCU, of course). It will look something like this:
-
-```
-{
-  "updates": [
-    {
-      "source": {
-        "label": "WemosD1Lite",
-        "src": "Local"
-      },
-      "values": [
-        {
-          "path": "sensors.WemosD1Lite.systemHz",
-          "value": 48184
-        },
-        {
-          "path": "sensors.WemosD1Lite.freeMem",
-          "value": 19800
-        },
-        {
-          "path": "sensors.WemosD1Lite.uptime",
-          "value": 176.07
-        }
-      ]
-    },
-    {
-      "source": {
-        "label": "WemosD1Lite",
-        "src": "28:02:45:2A:00:00:80:AC"
-      },
-      "values": [
-        {
-          "path": "environment.outside.temp",
-          "value": 302.59
-        }
-      ]
-    }
-  ]
-}
-```
+Running setSensorAttr will cause the MCU to restart, and then it should start outputting the data from your new sensor. The quickest way to see it is to run `http://1.2.3.4` in your browser (changing "1.2.3.4" to the actual IP address of your MCU, of course).
 
 And if you bring up the SignalK Instrument Panel, you should see a new display for the new sensor:
 
