@@ -71,6 +71,7 @@ Several of the supported sensors communicate with the MCU through i2c. (If you'r
 This sensor is useful for debugging. It outputs some information about the MCU, but more important, it allows you to see that data is flowing from the MCU to the Serial Monitor and to SignalK, even when you don't have an actual sensor connected.
 
 | Attribute Name | Description                                        |
+| -------------- | -------------------------------------------------- |
 | systemHz       | Number of times the main loop executed in 1 second |
 | freeMem        | Number of free Bytes on the MCU                    |
 | uptime         | Time since the last MCU reboot (in seconds)        |
@@ -79,6 +80,7 @@ This sensor is useful for debugging. It outputs some information about the MCU, 
 This sensor is used to get data from digital input pins on the MCU. You can see the current state of the pin (high or low) and/or the frequency of state change (useful for counting RPM, for example), and/or the number of times the state has changed since the last reboot. The "state" attribute sends 1 update per _deltaTimer_ period, and also immediately on state change. Consider carefully what info you really need, and configure only that / those attributes. For example, you don't need "state" nor "count" to calculate RPM - only "freq". Both "freq" and "count" output the total number of times the pin status has changed, so if the pin is low at startup, then it goes high, then back low - that's two changes. Be sure to factor that into whatever you're measuring by using the appropriate value for _scale_.
 
 | Attribute Name | Description                                                          |
+| -------------- | -------------------------------------------------------------------- |
 | state          | Current status of pin: high or low                                   |
 | freq           | Number of state changes in the last deltaTimer period                |
 | count	         | Raw count of state changes since the last time the MCU was restarted |
@@ -87,6 +89,7 @@ This sensor is used to get data from digital input pins on the MCU. You can see 
 Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. All must be connected to the same GPIO pin (13).
 
 | Attribute Name | Description                  |
+| -------------- | ---------------------------- |
 | tempK          | Tempurature (degrees Kelvin) |
 
 **SHT30 Temperature and Humidity**
@@ -94,6 +97,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
 | Attribute Name | Description                  |
+| -------------- | ---------------------------- |
 | tempK          | Tempurature (degrees Kelvin) |
 | humidity       | Humidity (percent: 0-100)    |
 
@@ -103,6 +107,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
 | Attribute Name | Description                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------- |
 | tempK          | Temperature of the MPU chip (degrees Kelvin)                                                |
 | yaw            | Yaw referenced to magnetic north (radians)                                                  |
 | pitch          | Pitch referenced to "level" (radians)                                                       | 
@@ -114,6 +119,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
 | Attribute Name | Description                   |
+| -------------- | ----------------------------- |
 | tempK          | Temperature (degrees Kelvin)  |
 | Pa             | Barometric pressure (Pascals) |
 
@@ -122,6 +128,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 * In order to smooth data, many reads per second are taken, and are smoothed with a simple exponent filter. (Readings are taken only if the _path_ is set.) Updates are sent on _deltaTimer_ interval. Use _scale_ and _offset_ to convert millivolts to final value if needed.
 
 | Attribute Name | Description                                              |
+| -------------- | -------------------------------------------------------- |
 | diff0_1        | Differential voltage between inputs 0 and 1 (millivolts) |
 | diff2_3        | Differential voltage between inputs 2 and 3 (millivolts) |
 | chan0          | Voltage (referenced to GND) on input 0 (millivolts)      |
@@ -135,6 +142,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite). Similar to ADS1115 with an exponential filter to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
 
 | Attribute Name | Description                           |
+| -------------- | ------------------------------------- |
 | a0             | Value of the ADC (between 0 and 1024) |
 
 Usage: /setSensorAttr?address=A0&attrName=a0&path=
@@ -145,6 +153,7 @@ Use to control the world! For example, connect to a relay to power a really loud
 Output pins can be defined in config.h Defaults to pins D0/GPIO16 and D8/GPIO15 on the Wemos D1 Mini and Mini Lite.
 
 | Attribute Name | Description                                                                   |
+| -------------- | ----------------------------------------------------------------------------- |
 | state          | Current state (on=true, off=false) of the output. Defaults to off at startup. |
 
 ##API
