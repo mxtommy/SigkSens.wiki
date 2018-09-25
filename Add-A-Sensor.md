@@ -45,17 +45,17 @@ http://192.168.2.2/setSensorAttr?address=0x42&attrName=tempK&path=environment.ou
 
 ### Sensor Types
 
-| ID | Type       | Address  | Description                |
-| -- | ---------- | -------- |                            |
-| 0  | local      | Local    | MCU info, for testing      |
-| 1  | digitalIn  | _Note 1_   | Digital inputs (state/hz)  |
-| 2  | oneWire    | _Note 2_   | 1-Wire temperature probe   |
-| 3  | sht30      | 0x45     | Temperature and humidity   |
-| 4  | mpu925x    | 0x68     | 9 axis IMU                 |
-| 5  | bmp280     | 0x77     | Barometric pressure        |
-| 6  | ads1115    | 0x48     | 16 bit 4 channel ADC       |
-| 7  | analogIn   | A0       | MCU's built-in 10 bit ADC  |
-| 8  | digitalOut | _Note 3_   | Digital output pins        |
+| ID  | Type       | Address  | Description                |
+| --- | ---------- | -------- | ---------------------------|
+| 0   | local      | Local    | MCU info, for testing      |
+| 1   | digitalIn  | _Note 1_   | Digital inputs (state/hz)  |
+| 2   | oneWire    | _Note 2_   | 1-Wire temperature probe   |
+| 3   | sht30      | 0x45     | Temperature and humidity   |
+| 4   | mpu925x    | 0x68     | 9 axis IMU                 |
+| 5   | bmp280     | 0x77     | Barometric pressure        |
+| 6   | ads1115    | 0x48     | 16 bit 4 channel ADC       |
+| 7   | analogIn   | A0       | MCU's built-in 10 bit ADC  |
+| 8   | digitalOut | _Note 3_   | Digital output pins        |
 
 _Note 1:_ By default, you can connect one or two digitalIn sensors, to GPIO pins 14 and 12 on the MCU. The Address of pin 14 for this purpose is *D1*, and for pin 12, it's *D2*. (You can connect more than two, but doing so requires modification to the "Digital input pins" section of config.h.)
 
