@@ -172,7 +172,8 @@ There's a very simple API used to get information or set parameters. All request
 
 **/getSensorInfo**
 Returns a list of all global configuration data, and sensors and their configuration. Output looks like this:
-```{"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"10.10.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
+```
+{"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"10.10.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
 ```
 
 (TODO: list everything that can be found w/ this)
