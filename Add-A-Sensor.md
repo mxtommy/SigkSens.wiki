@@ -1,5 +1,3 @@
-todo: look for all IP addresses and make sure they're 1.2.3.4
-
 After you have SigkSens working with the test sensors, as documented in [Getting Started](https://github.com/mxtommy/SigkSens/wiki/Getting-Started), it's time to start adding actual sensors. This document describes in detail how to do that. We'll start by describing how sensors are enabled and configured, then give the details of all the available types of sensors, and finish with the step-by-step procedure for adding a sensor.
 
 ### Enabling and Configuring Sensors
