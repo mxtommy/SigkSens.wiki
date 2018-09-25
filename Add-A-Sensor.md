@@ -31,11 +31,11 @@ As you can see, only the first #define line is not commented out. To enable a se
 
 Each time SigkSens starts, it scans the i2c and the 1-Wire bus for any recognized sensors. 
 
-Each sensor discovered will have a type and an address. The type is a numeric value that identifies what type of sensor it is. The address tells SigkSens where (in memory) to look for the data, including differentiating multiple sensors of the same type. See table below.
+Each sensor discovered will have a type and an address. The type is a numeric value that identifies what type of sensor it is. The address tells SigkSens where (in memory) to look for the data, and allows it to differentiate between multiple sensors of the same type. See table below.
 
 Each sensor has one or more _attributes_, which represent the data the sensor can send to SignalK. For example, a 1-Wire temperature sensor has only one attribute: **tempK** (temperature in degrees Kelvin), but an SHT30 sensor has two attributes: **tempK**, and **humidity**. These are defined by SigkSens depending on sensor type. Each attribute has three _parameters_, which you configure: _path_, _scale_, and _offset_.
 
-* _path_ is what identifies the data to each Consumer of SignalK data. For example, the path for the data collected by a temperature sensor on your flybridge might be "environment.outside.temperature", but a temperature sensor in your engine room might be "environment.inside.engineRoom.temperature". Without a _path_, the data would be meaningless, therefore, if the _path_ isn't set for a particular attribute, it won't even be submitted to SignalK.
+* _path_ is what identifies the data to each Consumer of SignalK data. For example, the path for the data collected by a temperature sensor on your flybridge might be "environment.outside.temperature", but a temperature sensor in your engine room might be "environment.inside.engineRoom.temperature". Without a _path_, the data would be meaningless, therefore, if the _path_ isn't set for a particular attribute, it won't even be submitted to SignalK. (The full list of SignalK paths is [here](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html)).
 
 * _scale_ and _offset_ are optional, and are used to correct the sensor's raw data before it's sent to SignalK. _Scale_ will be multiplied by the raw value from the sensor: for example, 1.03. _Offset_ is added to the result of (raw value from sensor x _scale_). It can be a positive or negative number: 3.4, -0.83, etc. _Scale_ defaults to 1.0 and _offset_ defaults to 0.0, so if you don't set them, they have no impact on your raw numbers.
 
@@ -50,10 +50,10 @@ You set parameters by simply running a long URL in your browser. This is how you
 | 0   | local      | Local    | MCU info, for testing      |
 | 1   | digitalIn  | D1 or D2 (see _Note 1_)   | Digital inputs (state/hz)  |
 | 2   | oneWire    | _Note 2_   | 1-Wire temperature probe   |
-| 3   | sht30      | 0x45     | Temperature and humidity   |
-| 4   | mpu925x    | 0x68     | 9 axis IMU                 |
-| 5   | bmp280     | 0x77     | Barometric pressure        |
-| 6   | ads1115    | 0x48     | 16 bit 4 channel ADC       |
+| 3   | sht30      | 0x45     | i2c temperature and humidity   |
+| 4   | mpu925x    | 0x68     | i2c 9 axis IMU                 |
+| 5   | bmp280     | 0x77     | i2c barometric pressure        |
+| 6   | ads1115    | 0x48     | i2c 16 bit 4 channel ADC       |
 | 7   | analogIn   | A0       | MCU's built-in 10 bit ADC  |
 | 8   | digitalOut | OUT1 or OUT1 (see _Note 3_)   | Digital output pins        |
 
@@ -145,11 +145,9 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 | chan2          | Voltage (referenced to GND) on input 2 (millivolts)      |
 | chan3          | Voltage (referenced to GND) on input 3 (millivolts)      |
 
-(TODO: give an example of how the ADS115 could be used for something other than measuring voltage.)
-
 **Analog 10-bit ADC**
 
-Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite). Similar to ADS1115 with an exponential filter to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
+Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite). Could be used for monitoring voltage, bilge level, or anything else that has an analog sensor. Uses an exponential filter similar to the ADS1115 filter, to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
 
 | Attribute Name | Description                           |
 | -------------- | ------------------------------------- |
@@ -171,16 +169,15 @@ Output pins can be defined in config.h. Defaults to pins D0/GPIO16 and D8/GPIO15
 There's a very simple API used to get information or set parameters. All requests are GET for simplicity. In the examples below, replace "1.2.3.4" with the IP address of your MCU.
 
 **/getSensorInfo**
+
 Returns a list of all global configuration data, and sensors and their configuration. Output looks like this:
 ```
 {"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"10.10.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
 ```
-
-(TODO: list everything that can be found w/ this)
-
 Usage: http://1.2.3.4/getSensorInfo
 
 **/setSensorAttr**
+
 Sets the parameters of a sensor.
 
 Required HTTP parameters:
@@ -195,62 +192,59 @@ Required HTTP parameters:
 
 * offset: OPTIONAL - is 0.0 by default. The amount added to the scaled value (raw value x _scale_ value). For substraction, use a negative number (e.g., "2.0" or "-3.345").
 
-/setSensorAttr example: here's how you might set the attributes for the temperature output of an SHT30 sensor:
+**example:** here's how you might set the attributes for the temperature output of an SHT30 sensor:
 
 ```http://1.2.3.4/setSensorAttr?address=0x45&attrName=tempK&path=environment.outside.temp&scale=1.02&offset=3.6```
 
 **/setNewHostname**
+
 This command sets a new hostname for the MCU. Note that this causes the MCU to reboot!
 
 Required HTTP parameters:
 
 * hostname: new hostname, maximum 16 characters, use only numbers and letters to be safe.
 
-/setNewHostname example:
-
-http://1.2.3.4/setNewHostname?hostname=engRoomWemosD1
+**example:**     http://1.2.3.4/setNewHostname?hostname=engRoomWemosD1
 
 **/setSignalKHost**
+
 Used to manually set the IP address of the Signalk server. Not needed if the server is detected via mDNS. Default value is blank.
 
 Required HTTP parameters:
 
 * host: IP address of SignalK server
 
-/setSignalKHost example:
-http://1.2.3.4/setSignalKHost?host=192.168.10.1
+**example:**   http://1.2.3.4/setSignalKHost?host=192.168.10.1
 
 **/setSignalKPort**
-Used to manually set the port of the Signalk Node Server. Not needed if server is detected via mDNS. Default: "80"
+
+Used to manually set the port of the Signalk Node Server. Not needed if server is detected via mDNS. Default value is 80.
 
 Required HTTP parameters:
 
 * port: port number of SignalK Node Server
 
-/setSignalKPort example:
-http://1.2.3.4/setSignalKPort?port=3000
+**example:**   http://1.2.3.4/setSignalKPort?port=3000
 
-/setSignalKPath
-Used to manually set the URL of the signalk server. Default: "/signalk/v1/stream".
+**/setSignalKPath**
 
-(Not needed if server is detected via mDNS. Should never really change.)
+Used to manually set the URL of the signalk server. Default: "/signalk/v1/stream". Not needed if server is detected via mDNS. Should never really change.
 
 Required HTTP parameters:
 
 * path: URL (path) of SignalK Server
 
-/setSignalKPath example:
-http://1.2.3.4/setSignalKPath?path=/signalk/v2/stream
+**example:**   http://1.2.3.4/setSignalKPath?path=/signalk/v2/stream
 
-/setSignalKToken
-Used to set the security token that's required when connecting to the SignalK server. Default: None - and it won't work without one.
+**/setSignalKToken**
+
+Used to set the security token that's required when connecting to the SignalK server. Default is blank - and it won't work without one.
 
 Required HTTP parameters:
 
 * token: Token issued by the SignalK Server
 
-/setSignalKToken example:
-http://1.2.3.4/setSignalKToken?token=3ueo5w3$%6tk2oej1soiep5W#59gRRT
+**example:**   http://1.2.3.4/setSignalKToken?token=3ueo5w3$%6tk2oej1soiep5W#59gRRT
 
 ### Sensor Configuration Example 1: 1-Wire Temperature Sensor
 
@@ -285,7 +279,7 @@ Scanning OneWire Bus
 Ready!
 ```
 
-This tells you that your 1-Wire sensor was found, and should be ready to be configured. (TODO: suggest to mxtommy that the address of the sensor be shown when it's found, so you don't have to run getSensorInfo)
+This tells you that your 1-Wire sensor was found, and should be ready to be configured.
 
 5. In a browser, run:
 http://1.2.3.4/getSensorInfo
@@ -333,5 +327,3 @@ In your browser, run:
 
 3. Finish the calibration by running `http://1.2.3.4/mpuCalMagStop` in your browser. This saves the generated calibration and puts the MPU back into normal mode.
 
-TODO:
- - find all TODO items throughout the doc.
