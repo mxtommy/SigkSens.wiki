@@ -261,6 +261,8 @@ The connection is very simple: all you need is the MCU, the sensor, and a 4.7K r
   * the green DATA wire will go to pin D7/GPIO13 on the Wemos D1 mini / mini Lite
   * the red "power in" wire will go to the 3.3V pin on the Wemos
 
+![ds18b20 hookup diagram](https://user-images.githubusercontent.com/15186790/46019410-f8bde280-c0a9-11e8-9609-f47f2c8cef31.jpg)
+
 2. In config.h, change the line:
 ```//#define ENABLE_ONEWIRE```
 to
@@ -338,7 +340,7 @@ Running setSensorAttr will cause the MCU to restart, and then it should start ou
 
 And if you bring up the SignalK Instrument Panel, you should see a new display for the new sensor:
 
-TODO: insert screenshot here (already saved).
+![instrument panel environment outside temp](https://user-images.githubusercontent.com/15186790/46019340-d9bf5080-c0a9-11e8-8d28-069e1e11fe9b.png)
 
 ### Sensor Configuration Example 2: DigitalIn
 
