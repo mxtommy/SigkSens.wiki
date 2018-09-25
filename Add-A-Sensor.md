@@ -156,11 +156,14 @@ Output pins can be defined in config.h Defaults to pins D0/GPIO16 and D8/GPIO15 
 | -------------- | ----------------------------------------------------------------------------- |
 | state          | Current state (on=true, off=false) of the output. Defaults to off at startup. |
 
-##API
+### API
 There's a very simple API used to get information or set parameters. All requests are GET for simplicity. In the examples below, replace "1.2.3.4" with the IP address of your MCU.
 
 **/getSensorInfo**
-Returns a list of all global configuration data, and sensors and their configuration. 
+Returns a list of all global configuration data, and sensors and their configuration. Output looks like this:
+```{"hostname":"WemosD1Lite","signalKHost":"","signalKPort":80,"signalKPath":"/signalk/v1/stream","signalKToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJ1dGNoIiwiaWF0IjoxNTM3ODEyNTIyLCJleHAiOjQ2NjIwMTQ5MjJ9.r2iwVvwPjrtRt40_Mapw2h1Ll2Ze9LV026l67QhTJT8","websocketClientConnectedHost":"10.10.0.58","websocketClientConnectedPort":3000,"websocketClientConnected":true,"sensors":[{"address":"Local","type":0,"attrs":[{"name":"systemHz","signalKPath":"sensors.WemosD1Lite.systemHz","value":"50535.00"},{"name":"freeMem","signalKPath":"sensors.WemosD1Lite.freeMem","value":"20096"},{"name":"uptime","signalKPath":"sensors.WemosD1Lite.uptime","value":"32.60"}]},{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"environment.outside.temp","value":"null"}]}]}
+```
+
 (TODO: list everything that can be found w/ this)
 
 Usage: http://1.2.3.4/getSensorInfo
@@ -182,7 +185,7 @@ Required HTTP parameters:
 
 /setSensorAttr example: here's how you might set the attributes for the temperature output of an SHT30 sensor:
 
-`http://1.2.3.4/setSensorAttr?address=0x45&attrName=tempK&path=environment.outside.temp&scale=1.02&offset=3.6`
+```http://1.2.3.4/setSensorAttr?address=0x45&attrName=tempK&path=environment.outside.temp&scale=1.02&offset=3.6```
 
 **/setTimerDelay**
 Changes the amount of time between SignalK deltas (in ms).
