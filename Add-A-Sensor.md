@@ -271,23 +271,29 @@ to
 
 4. Open the Serial Monitor, turn off auto-scroll, then push the restart button on the MCU, so you can see all the startup output. You'll see a few lines that refer to 1-Wire:
 ```
-1Wire Device precision currently: 9 setting to 10 Done!
-Starting oneWire scanning timer at: 30000ms
-Scanning OneWire Bus
+1-Wire Parasite power is: OFF
+1-Wire Device precision currently: 9 setting to 10 Done!
+Starting 1-Wire scanning timer at: 30000ms
+Scanning 1-Wire Bus
+starting webserver
 Ready!
 ```
 
 This tells you that your 1-Wire sensor was found, and should be ready to be configured.
 
-5. In a browser, run:
-http://1.2.3.4/getSensorInfo
-
-to get the address of the sensor. One of the lines of output will look something like this:
+5. A few lines above that in the serial output, you'll see info about the sensor, including the address:
 ```
-{"address":"28:02:45:2A:00:00:80:AC","type":2,"attrs":[{"name":"tempK","signalKPath":"","value":""}]}
+     "address": "28:02:45:2A:00:00:80:AC",
+      "type": 2,
+      "attrs": [
+        {
+          "name": "tempK",
+          "signalKPath": "",
+          "value": ""
+
 ```
 
-The address, in this case (because it's 1-Wire sensor) is a really big number (because every 1-Wire sensor manufactured has a unique address!): 28:02:45:2A:00:00:80:AC. SigkSens knows it's a 1-Wire sensor, so it shows the type is 2, and that means it has only one attribute, named "tempK". The signalKPath is still blank, because you haven't set it yet, and it won't output any value until you set the path.
+The address, in this case (because it's 1-Wire sensor) is a really big number because every 1-Wire sensor manufactured has a unique address. SigkSens knows it's a 1-Wire sensor, so it shows the type is 2, and that means it has only one attribute, named "tempK". The signalKPath is still blank, because you haven't set it yet, and it won't output any value until you set the path.
 
 6. Set the path, so data will be output. In a browser, run:
 http://192.168.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&path=environment.outside.temp
