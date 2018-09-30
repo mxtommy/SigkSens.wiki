@@ -318,7 +318,7 @@ The second and final example will be a tachometer for the main engine, based on 
 
 4. Set the "freq" attribute of the digitalIn sensor:
 
-http://1.2.3.4/setSensorAttr?address=D1?attrName=freq&path=propulsion.mainEngine.revolutions?scale=0.5
+http://1.2.3.4/setSensorAttr?address=D1&attrName=freq&path=propulsion.mainEngine.revolutions&scale=0.5
 
   * D1 comes from the Sensor Types Table.
   * Scale and offset aren't needed, since "revolutions" in SignalK is "revolutions per second, and that's what "freq" outputs.
