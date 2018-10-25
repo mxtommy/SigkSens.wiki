@@ -35,15 +35,15 @@ _(2) The board must have at least 1 meg of RAM, and if you connect more than 1 s
 ### Install Libraries
 If you're new to the Arduino IDE, you may not know about libraries yet. A library is a collection of code that does something complicated in a much simpler way, and SigkSens uses a number of them. There are several ways to install a library from the IDE, but we'll use only the two easiest ways below.
 
-1. Install the Reactduino library (steps 2 - 5). You'll find it [here on GitHub](https://github.com/Reactduino/Reactduino).
+1. Install the ReactESP library (steps 2 - 5). You'll find it [here on GitHub](https://github.com/mairas/ReactESP).
 
-2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called Reactduino-master.zip will be downloaded there. You can close the GitHub page now.
+2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called ReactESP-master.zip will be downloaded there. You can close the GitHub page now.
 
 NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find the ZIP file fore each one in the ../SigkSens/Libraries folder.
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
-4. From the main menu, select Sketch - Include library - Add .ZIP Library. Browse to wherever you saved Reactduino-master.zip in step 2, click on it, then click on [OK].
+4. From the main menu, select Sketch - Include library - Add .ZIP Library. Browse to wherever you saved ReactESP-master.zip in step 2, click on it, then click on [OK].
 ![install zip library](https://user-images.githubusercontent.com/15186790/44798977-de631880-ab80-11e8-8d14-f36a998bfb20.png)
 
 5. The ZIP file will be extracted to the folder where the Arduino IDE wants all of its library files, and you'll see "Library added to your libraries. Check 'include library' menu." in the middle of the IDE screen. (You don't need to check anything, though.)
