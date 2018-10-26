@@ -2,7 +2,7 @@
 
 Periodically, SigkSens is updated, and you may want to update it on your MCU(s). For example, there may be a new type of sensor added, or a bug fixed. And occasionally, Signal K is updated requiring an update to SigkSens. This document will describe the various ways to update SigkSens on your MCU.
 
-There are two steps to any update: getting the lastest firmware source code from [SigkSens on GitHub](https://github.com/mxtommy/SigkSens), and then compiling the source code and flashing the resulting executable to your MCU.
+There are two steps to any update: getting the lastest firmware source code from GitHub, and then compiling the source code and flashing the resulting executable to your MCU.
 
 ### Getting New Source Code
 If you're familiar with using Git and/or GitHub, and you've cloned the SigkSens repository to your computer, we will assume you know how to update to the latest version. So do that.
