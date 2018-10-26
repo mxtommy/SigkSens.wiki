@@ -45,7 +45,7 @@ If you use the Arduino IDE, OTA updates are quite simple. (If you use PlatformIO
 
 5. Open SigkSens in the Arduino IDE, select Tools _ Port from the main menu, and select your MCU on a Network Port (see picture below).
 
-![ota update network port list](https://user-images.githubusercontent.com/15186790/47573242-d3233380-d90a-11e8-96f0-be1f4a5755dc.png)
+![ota update port selection](https://user-images.githubusercontent.com/15186790/47573759-1c27b780-d90c-11e8-981a-db00914f1383.png)
 
 6. Select Sketch _ Upload from the main menu, or click on the Upload icon. At some point, you'll be prompted for a password: the default is * bonvoyage *. (You can - and should - change this in config.h, or my_config.h if you use that file.) The program should upload to the MCU and restart.
 
