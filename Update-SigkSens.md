@@ -1,6 +1,6 @@
 ### Updating SigkSens
 
-Periodically, SigkSens is updated, and you may want to update it on your MCU(s). For example, there may be a new type of sensor added, or a bug fixed. And occasionally, Signal K is updated requiring an update to SigkSens. This document will describe the various ways to update SigkSens on your MCU.
+Periodically, SigkSens is updated, and you may want to update it on your MCU(s). For example, there may be a new type of sensor added, or a bug fixed. And occasionally, Signal K is updated requiring an update to SigkSens. This document describes the various ways to update SigkSens on your MCU.
 
 There are two steps to any update: getting the lastest firmware source code from GitHub, and then compiling the source code and flashing the resulting executable to your MCU.
 
