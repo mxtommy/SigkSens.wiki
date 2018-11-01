@@ -19,7 +19,9 @@ Instructions for the Arduino IDE (If you use PlatformIO, skip to [here](#instruc
 
 5. Exit the Arduino IDE, then restart it, and open the //SigkSens/SigkSens/SigkSens.ino file. The file should open, and you should NOT be prompted to create a folder named SigkSens - if you are, you did something wrong in Step 2, 3, or 4. Fix whatever you did wrong so that you have a SigkSens folder under your Sketch folder. NOTE: there are two SigkSens folders, one under the other.
 
-6. Skip to [Flashing Firmware to Your MCU](#flashing-firmware-to-your-mcu).
+6. If you use a my_config.h file, edit the config.h file that you just downloaded and un-comment the last line, so that your my_config.h file will be included. (See the [Add a Sensor](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor) document for details on using a my_config.h file.)
+
+7. Skip to [Flashing Firmware to Your MCU](#flashing-firmware-to-your-mcu).
 
 ### Instructions for PlatformIO
 
