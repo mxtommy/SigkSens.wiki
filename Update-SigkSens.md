@@ -35,7 +35,7 @@ TODO: write this.
 
 ### OTA Updates
 
-If you use the Arduino IDE, OTA updates are quite simple. (If you use PlatformIO, skip to here)
+If you use the Arduino IDE, OTA updates are quite simple. (If you use PlatformIO, skip to [here](#ota-updates-with-platformio)
 
 1. Your MCU must have at least 2 meg of RAM.
 
