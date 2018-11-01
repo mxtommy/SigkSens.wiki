@@ -335,6 +335,22 @@ At this point, you should be able to add any of the supported sensors on your ow
 
 If you have issues, try reaching the developers at https://signalk-dev.slack.com, in the #sensors Channel.
 
+### Using my_config.h to Store Your Configuration Settings
+
+The file config.h consists of several * #define * statements for a number of settings. For example, if you are using a DigitalIn sensor, you will have uncommented the ` #define ENABLE_DIGITALIN ` line, and you may have modified the ` #define DIGITAL_INPUT_MODES{CHANGE, CHANGE} ` line. The next time you update the SigkSens source files, however, you're going to get a new config.h file that will overwrite those changes. (And it may contain some new configuration options, so you can't simply save your old config.h file and copy it in place of the new one.) Using a * my_config.h * file for your settings allows you to save them from one version of SigkSens to the next.
+
+Create a new text file named my_config.h, in the same folder as the config.h file. It will contain only the #define statements that you need to enable or modify for your particular combination of sensors. For example, if you're using DigitalIn and an SHT30 temp/humidity sensor, your my_config.h might look like this:
+```
+#define ENABLE_DIGITALIN
+#define DIGITAL_INPUT_MODES{RISING, CHANGE}
+// if any of these are enabled, make sure to uncomment ENABLE_I2C below is as well.
+#define ENABLE_I2C
+#define ENABLE_SHT30
+```
+To use that file, go to the very end of config.h and uncomment the line ` // #include "my_config.h" `. Do that every time you download source code for SigkSens, and the #define statements in your my_config.h file will be used.
+
+PRO TIP: If you're using multiple MCU's around the boat, each one of them is likely to have a different combination of sensors, and each of them would need its own my_config.h file. There's nothing magical about the name "my_config.h" - you could have an "engroom_config.h" and a "flybridge_config.h". Then, when you're ready to compile for the engine room MCU, either copy "engroom_config.h" to "my_config.h", or make the last line if the config.h file be ` #include "engroom_config.h" ` - either approach will use the settings in engroom_config.h.
+
 ### MPU925X Calibration
 
 Note - don't forget that you must connect the interrupt pin. (D6 / GPIO12 on the Wemo D1 min and min Lite)
