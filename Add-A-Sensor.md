@@ -85,7 +85,9 @@ This sensor is used to get state change data from digital input pins on the MCU.
 | -------------- | -------------------------------------------------------------------- |
 | state          | Current status of pin: LOW or HIGH                                   |
 | freq           | Number of LOW->HIGH changes in the past 1 second              |
-| count	         | Total LOW->HIGH changes since the last time the MCU was restarted |
+| count	         | Total state changes* since the last time the MCU was restarted |
+
+*The default for counting state changes on a digital input pin is CHANGE, but you can change it to RISING or FALLING, for each pin, with the ``` #define DIGITAL_INPUT_MODES``` line in config.h. 
 
 **1-Wire Temperature**
 
@@ -314,14 +316,16 @@ The second and final example will be a tachometer for the main engine, based on 
 
 2. Enable DIGITALIN in config.h.
 
-3. Compile and upload to the MCU.
+3. Modify the DIGITAL_INPUT_MODES values if necessary. (i.e., if you want to count RISING or FALLING instead of CHANGE.)
 
-4. Set the "freq" attribute of the digitalIn sensor:
+4. Compile and upload to the MCU.
+
+5. Set the "freq" attribute of the digitalIn sensor:
 
 http://1.2.3.4/setSensorAttr?address=D1&attrName=freq&path=propulsion.mainEngine.revolutions&scale=0.5
 
   * D1 comes from the Sensor Types Table.
-  * Scale and offset aren't needed, since "revolutions" in SignalK is "revolutions per second, and that's what "freq" outputs.
+  * Scale and offset aren't needed, since "revolutions" in SignalK is "revolutions per second", and that's what "freq" outputs.
 
 5. The MCU will restart when you run /setSensorAttr, and when it comes back up, it will start outputting the main engine's RPM to SignalK as propulsion.mainEngine.revolutions.
 
