@@ -185,7 +185,7 @@ example: http://1.2.3.4/setSignalKHost?host=10.10.0.100
 
 */setSignalKPort*
 
-Set the HTTP Port that your SignalK Node Server is listening on. The default for SigkSens is 80, but the default for the SignalK Node Server is 3000, and yours could be either, or something else.  Necessary only if mDNS isn't working properly. NOTE: As of this writing (December, 2018), SigkSens doesn't support SSL, so if you do change the port, don't change it to one of the ports used for SSL, or the SignalK Node Server will try to communicate via SSL, and it won't work.
+Set the HTTP Port that your SignalK Node Server is listening on. The default for SigkSens is 80, but the default for the SignalK Node Server is 3000, and yours could be either, or something else.  Necessary only if mDNS isn't working properly. NOTE: As of this writing (December, 2018), SigkSens doesn't support SSL. If you experience connection problems make sure that the port you have configured supports non-SSL connections. Enabling SSL on the Node Server will make all WebSocket connections use SSL and SigkSens will not work.
 
 example: http://1.2.3.4/setSignalKPort?port=3000
 
