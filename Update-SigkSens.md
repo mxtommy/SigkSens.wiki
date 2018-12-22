@@ -31,10 +31,6 @@ TODO: Write instructions for PIO here.
 
 Once you have the new source code, it should be a simple matter of compiling it and downloading it to your MCU, just as you would do with any other program. If the version of SigkSens that's currently on your MCU supports OTA (Over The Air) Updates, you can do the update wirelessly. Or, of course, you can plug the MCU into your computer via the serial connection and update it that way. There is one other issue: the config.h file, in which you configure a particular MCU to work with SigkSens the way you want it to, will be overwritten when you update all of your source code files. In order to prevent that, SigkSens can use a file called my_config.h. Below are details for both of these issues: Using my_config.h, and OTA Updates.
 
-### Using my_config.h
-
-TODO: write this.
-
 ### OTA Updates
 
 If you use the Arduino IDE, OTA updates are quite simple. (If you use PlatformIO, skip to [here](#ota-updates-with-platformio)
