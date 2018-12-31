@@ -1,4 +1,4 @@
-This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](https://github.com/mxtommy/SigkSens/wiki/Overview). If you've been through this document already, and are now ready to add an actual sensor, [click here](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
+This document details the steps necessary to install SigkSens onto your ESP8266/ESP8285/ESP32 board (referred to from now on as "the MCU", for Micro-Controller Unit) and have it send data from one or more sensors to your SignalK Node Server. If you want only an overview of SigkSens, [click here](https://github.com/mxtommy/SigkSens/wiki/Overview). If you've been through this document already, and are now ready to add an actual sensor, [click here](https://github.com/mxtommy/SigkSens/wiki/Add-A-Sensor).
 
 ### Prerequisites
 * You have the latest version of the Arduino IDE, or PlatformIO, installed and working. SigkSens currently works with either of these IDE's - you need only one of them.
@@ -7,9 +7,9 @@ This document details the steps necessary to install SigkSens onto your ESP8266/
 * You have successfully installed the SignalK Node Server (probably on a Raspberry Pi), and it's currently running. If you can bring up the SignalK Dashboard, it's installed and running. [Click here for instructions for installing SignalK Node Server on a Raspberry Pi.](https://github.com/SignalK/signalk-server-node/blob/master/raspberry_pi_installation.md)
 
 ### Supported MCU's
-For now, the only fully supported MCU's are the *Wemos D1 mini* and *Wemos D1 mini Lite*. Once the installation process is fully documented for these, other boards will be added to the list as they are tested and proved to work.
+For now, the only fully supported MCU's are the *Wemos D1 mini* and *Wemos D1 mini Lite*. Various ESP32 boards have been tested as of year-end 2018, but not fully (the program compiles, but not many of the sensors have been tested yet, so proceed with an ESP32 with that caveat).
 
-If you want to try the following installation on a different ESP8266/ESP8285 _(1)_ board, please do. _(2)_ But first, make sure the pin assignments on it are the same as on the supported boards, or change them in ../SigkSens/config.h. There are several pins and related settings you need to make in that file - read it carefully to be sure you get them all.
+If you want to try the following installation on a different ESP8266/ESP8285 _(1)_ board, or any ESP32 board, please do. _(2)_ But first, make sure the pin assignments on it are the same as on the supported boards, or change them in ../SigkSens/config.h. There are several pins and related settings you need to make in that file - read it carefully to be sure you get them all.
 
 _(1) According to [this article](https://hackaday.com/2016/06/21/espressif-releases-esp8266-killer/), the ESP8285 is an ESP8266 with flash memory onboard, so it should work, too._
 
@@ -19,8 +19,8 @@ _(2) The board must have at least 1 meg of RAM, and if you connect more than 1 s
 (If you're using PlatformIO, skip to [here](#installation-using-platformio))
 
 1. Plug the board into your computer with the USB-serial cable, then start the Arduino IDE. 
-  * a. Make sure you've selected the correct board: Tools - Board: Wemos D1 R2 & mini, or Wemos D1 mini Lite.
-  * b. Make sure the "Flash size" (Tools - Flash Size) includes some amount for SPIFFS. SPIFFS is the file system, where some of the configuration is stored. You probably won't have a choice smaller than 32K or even 64K - choose the smallest one offered, as long as it's at least 8K.
+  * a. Make sure you've selected the correct board: Tools - Board: Wemos D1 R2 & mini, or Wemos D1 mini Lite. If you're using an ESP32 board, you must first add the following URL to the "Additional Boards Manager URLs" field in File _ Preferences: https://dl.espressif.com/dl/package_esp32_dev_index.json - notice that this is the "dev" version of this URL!
+  * b. Make sure the "Flash size" (Tools - Flash Size) includes some amount for SPIFFS. SPIFFS is the file system, where some of the configuration is stored. You probably won't have a choice smaller than 32K or even 64K - choose the smallest one offered, as long as it's at least 8K. (ESP32 boards present their memory configuration options differently - your best bet is to use the default configuration initially.)
 
 2. Go to File - Preferences and see what your "Sketchbook location" is. Mine is /home/butch/Documents/Arduino/mySketches, so I'll use that for the examples in the rest of the instructions. Yours will obviously be different.
 
@@ -39,7 +39,7 @@ If you're new to the Arduino IDE, you may not know about libraries yet. A librar
 
 2. Click the [Clone or download] button, then click "Download ZIP". When prompted for the location to save it, select wherever you keep your Arduino-related files, or wherever you normally download files - this location isn't critical. A file called ReactESP-master.zip will be downloaded there. You can close the GitHub page now.
 
-NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find the ZIP file fore each one in the ../SigkSens/Libraries folder.
+NOTE: If you have any trouble locating, or downloading the ZIP file for, any library that's used in SigkSens, you'll find the ZIP file for most of them in the ../SigkSens/Libraries folder.
 
 3. Open the SigkSens sketch file in the Arduino IDE (it may still be open from a few steps ago - if so, that's OK).
 
@@ -52,21 +52,28 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 6. Install the following libraries using the "download and install from a ZIP file" method you just did in steps 2 - 5.
 * ESPAsyncTCP - [here on GitHub](https://github.com/me-no-dev/ESPAsyncTCP).
 * ESPAsyncWebServer - [here on GitHub](https://github.com/me-no-dev/ESPAsyncWebServer).
+* AsyncTCP - [here on GitHub](https://github.com/me-no-dev/AsyncTCP/tree/idf-update) - notice it's not the "master" branch, but rather, the "idf-update" branch.
+* WifiManager (dev version) - [here on GitHub](https://github.com/tzapu/WiFiManager/tree/development).
+* uSSDP (the version that's correct for your board): [for ESP8266](https://github.com/me-no-dev/uSSDP), or [for ESP32](https://github.com/marian-craciunescu/uSSDP-ESP32). ONE OR THE OTHER - NOT BOTH!
 
-7. Install the WiFiManager library. This time, it's going to be even easier, because WiFiManager is one of the libraries included in the Arduino Library Manager. In the Arduino IDE, select Sketch - Include Library - Manage Libraries. After a few seconds, a very long list of Arduino libraries will appear. In the "Filter your search" field (upper right corner), type *wifimanager*, and click on the one called "WiFiManager", authored by _tzapu_. The latest version will be selected automatically, so click the [Install] button. The library will be installed, and the word "INSTALLED" will appear beside the name of the library. Leave Library Manager open - you're going to use it several more times.
+
+7. Install the ArduinoJson library. This time, it's going to be even easier, because ArduinoJson is one of the libraries included in the Arduino Library Manager. In the Arduino IDE, select Sketch - Include Library - Manage Libraries. After a few seconds, a very long list of Arduino libraries will appear. In the "Filter your search" field (upper right corner), type *arduinojson*, and click on the one called "ArduinoJson", authored by _Benoit Blanchon_. The latest version will be selected automatically, so click the [Install] button. The library will be installed, and the word "INSTALLED" will appear beside the name of the library. Leave Library Manager open - you're going to use it several more times.
 
 8. Install all of the following libraries using Library Manager. In each case, if there is a "Version" selection to be made, select the most recent one that's NOT a "beta" version.
-* ArduinoJson (by _Benoit Blanchon_)
 * WebSockets (by _Marcus Sattler_)
 * Adafruit ADS1X15 library (by _Adafruit_)
 * Adafruit Unified Sensor library (by _Adafruit_) (There are a LOT of Adafruit sensor libraries - this one is the one that's called exactly "Adafruit Unified Sensor".)
 * Adafruit BMP280 library (by _Adafruit_)
-* MAX31850 OneWire library (by _Adafruit_)
 * MAX31850 DallasTemp library (by _Adafruit_)
+* If you're using an ESP8266, install the MAX31850 OneWire library (by _Adafruit_)
+* If you're using an ESP32, but you're not going to use a MAX31850 sensor (for use with a K-type thermocouple), install the OneWire library (by _Jim Studt, et al_)
+* If you're using an ESP32, and you ARE going to use a MAX31850, install the MAX31850 OneWire library (by _Adafruit_), but see Issue https://github.com/mxtommy/SigkSens/issues/67 - it will tell you how to get SigkSens to compile with that library. (Actually using a MAX31850 sensor hasn't been tested with it yet, though!)
 
 9. Close the Library Manager.
 
 10. Everything should now be ready to compile, so in the IDE, click the "Verify" button (the checkmark in a circle), or select Sketch - Verify/Compile from the main menu. It will likely take a minute or more to compile, especially the first time, so be patient, and watch the progress gauge. When it's finished, it will display "Done compiling", with some details about memory and variables. If you don't see "Done compiling" (see screenshot), something's wrong, and you can't continue, so you'll have to sort that out first.
+
+If you get an error about LED_BUILTIN, it's probably because you're using an ESP32 board that doesn't define LED_BUILTIN. See Pull Request https://github.com/mxtommy/SigkSens/pull/69 and make the minor changes to your config.h and configReset.cpp.
 
 11. Click the "Upload" button (the right arrow in a circle), or select Sketch - Upload from the main menu. The compiled sketch should be copied to the board. When you see "Upload completed", you know it worked. Leave the MCU plugged into your computer - you're going to try to connect to it next.
 
@@ -98,7 +105,7 @@ TODO: write the instructions for PIO
 5. Click "Save". The info will be saved to the memory on the MCU, and the MCU will be restarted, and attempt to login to your network with the new information.
 
 6. The built-in LED will tell you if you did that right:
-  * No LED at all: you did something wrong - probably entered the SSID or password incorrectly. Since the MCU can't connect to a network, it will restart and enter Access Point mode, and you can start again at step 1 above.
+  * No LED at all: you did something wrong - probably entered the SSID or password incorrectly. Since the MCU can't connect to a network, it will restart and enter Access Point mode, and you can start again at step 1 above. (Some ESP32 boards don't have a built-in LED, in which case none of the LED flashing will work.)
   * Slow flashing LED (once every 2 seconds): you're connected to the network, but not your SignalK Node Server. Make sure the Node Server is running (try to bring up the SignalK Dashboard). If it is, it could be a configuration issue that will be revealed below.
   * Rapidly flashing LED (2 1/2 flashes per second): you're connected to the network, and to the SignalK Node Server, but no data is flowing from the MCU. This is likely because you haven't enabled any sensors in config.h. The "Local" sensor is enabled by default - did you disable it?
   * Irregularly flashing LED (like a dash-dash-dot in Morse Code): you're connected to the network and the Server, and data is flowing from the MCU. (Not necessarily all the way to the Server, though.)
@@ -114,7 +121,7 @@ You're ready to see if everything is working!
 3. The Serial Monitor output should look something like the screenshot below. (It's from the Arduino IDE - the PlatformIO output will look different, but the output should be the same.)
 ![sigksens serial monitor after successful connection](https://user-images.githubusercontent.com/15186790/44798984-e1f69f80-ab80-11e8-968d-f684da726400.png)
 
-Near the top, there are several lines that begin with "#WM". The last of those is the IP address that's been assigned to your MCU. Write it down - you'll need it below and at various times in the future.
+Near the top, there are several lines that begin with "#WM". One of them is the IP address that's been assigned to your MCU. Write it down - you'll need it below and at various times in the future.
 
 In the serial monitor, scroll down below the data that's visible in the screenshot, and you'll see some lines that look like this:
 
@@ -146,7 +153,7 @@ If you did a standard installation of SignalK, the above command line should wor
    
 example: http://10.10.0.108/setSignalKToken?token=3kdieltjiele99trl30kkll (your actual token will be much longer)
 
-Restart your MCU, and you should see the new token in the Serial Monitor output, shortly after the lines that begin with *WM.
+Your MCU should restart (if not, do it manually), and you should see the new token in the Serial Monitor output, shortly after the lines that begin with *WM.
 
 6. Back to the Serial Monitor output: the entire "sensors" section should look just like it does in the screenshot above, except for the three "value" numbers. Those are from the "Local" sensor, which isn't a sensor at all. Rather, it's data from your MCU (the clock speed of the processor, the amount of free memory at the moment, and the number of seconds since the last reset), formatted like it's data from an actual sensor. It's always there, and always on, so you always have some data flowing for testing purpsoses. (If you really don't want it, comment out the `#define ENABLE_SYSTEMHZ` line in config.h.)
 
