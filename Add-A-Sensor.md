@@ -57,11 +57,11 @@ You set parameters by simply running a long URL in your browser. This is how you
 | 7   | analogIn   | A0       | MCU's built-in 10 bit ADC  |
 | 8   | digitalOut | OUT1 or OUT1 (see _Note 3_)   | Digital output pins        |
 
-_Note 1:_ By default, you can connect one or two digitalIn sensors, to GPIO pins 14 and 12 on the MCU. The Address of pin 14 for this purpose is *D1*, and for pin 12, it's *D2*. (You can connect more than two, but doing so requires modification to the "Digital input pins" section of config.h.)
+_Note 1:_ By default, you can connect one or two digitalIn sensors, to GPIO pins 14 and 12 on the Wemos D1 mini. The Address of pin 14 for this purpose is *D1*, and for pin 12, it's *D2*. (You can connect more than two, but doing so requires modification to the "Digital input pins" section of config.h. If you're using an MCU other than a Wemos D1 mini, your pin numbers will probably be different - change them in the "Digital input pins" section of config.h)
 
-_Note 2:_ All 1-Wire sensors will be connected to pin D7/GPIO13, and each one you connect will have a unique address, which you will obtain with /getSensorInfo as detailed below. It will look like a MAC address - 28:02:45:2A:00:00:80:AC, for example.
+_Note 2:_ All 1-Wire sensors will be connected to pin D7/GPIO13 on a Wemos D1 mini, and each one you connect will have a unique address, which you will obtain with /getSensorInfo as detailed below. It will look like a MAC address - 28:02:45:2A:00:00:80:AC, for example. (If you're using an MCU other than a Wemos D1 mini, your pin numbers will probably be different - change them in the "Digital input pins" section of config.h)
 
-_Note 3:_ By default, you can connect one or two digitalOut "sensors", to GPIO pins 16 and 15 on the MCU. The Address of pin 16 for this purpose is *OUT1*, and for pin 15, it's *OUT2*. (You can connect more than two, but doing so requires modification to the "Digital output pins" section of config.h.)
+_Note 3:_ By default, you can connect one or two digitalOut "sensors", to GPIO pins 16 and 15 on the MCU. The Address of pin 16 for this purpose is *OUT1*, and for pin 15, it's *OUT2*. (You can connect more than two, but doing so requires modification to the "Digital output pins" section of config.h. If you're using an MCU other than a Wemos D1 mini, your pin numbers will probably be different - change them in the "Digital input pins" section of config.h)
 
 **Sensor Details**
 
@@ -99,7 +99,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 
 **SHT30 Temperature and Humidity**
 
-* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite).
+* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite - if you're using a different MCU, the pins will probably be different).
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
 | Attribute Name | Description                  |
@@ -109,7 +109,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 
 **Mpu925x 9-Axis IMU**
 
-* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite). It also uses an interrupt pin: D6/GPIO12 on the Mini and Mini Lite.
+* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite). It also uses an interrupt pin: D6/GPIO12 on the Mini and Mini Lite. If you're using a different MCU, the pins will probably be different.
 * SigkSens runs a sensor fusing algorithm to try to get usable output from the MPU925x. The onboard DSP is only a 6-axis fusion algorithm, so in order to fuse the magnetometer data as well we use our own fusion. Sensor MUST be calibrated in order to be useful! See instructions for calibration [here](#mpu925x-calibration).
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
@@ -123,7 +123,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 
 **BMP280 Barometric Pressure and Temperature**
 
-* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite). 
+* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite - if you're using a different MCU, the pins will probably be different). 
 * The MCU generates enough heat to add a few degrees to the reading if it's too close to the board, so if a super accurate temperature is important to you, it's best to put a bit of distance between the sensor and the MCU.
 
 | Attribute Name | Description                   |
@@ -133,7 +133,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 
 **ADS1115 4 x 16-bit ADC**
 
-* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite).
+* This sensor connects using i2c, so it must be connected to the SCL and SDA pins on the MCU (D1/GPIO5 and D2/GPIO4 on the Wemos D1 Mini and D1 Mini Lite - if you're using a different MCU, the pins will probably be different).
 * In order to smooth data, many reads per second are taken, and are smoothed with a simple exponent filter. (Readings are taken only if the _path_ is set.) Updates are sent every _SLOW_LOOP_DELAY_ ms. Use _scale_ and _offset_ to convert millivolts to your desired final value if needed. (SLOW_LOOP_DELAY is 200ms by default. It can be changed in config.h, but it's used for other purposes besides this, so don't change it unless you fully understand the implications.)
 
 | Attribute Name | Description                                              |
@@ -147,7 +147,7 @@ Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. A
 
 **Analog 10-bit ADC**
 
-Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite). Could be used for monitoring voltage, bilge level, or anything else that has an analog sensor. Uses an exponential filter similar to the ADS1115 filter, to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
+Reads from the built-in 10-bit ADC on the MCU (pin A0 on the Wemos D1 Mini and Mini Lite - if you're using a different MCU, the pin will probably be different). Could be used for monitoring voltage, bilge level, or anything else that has an analog sensor. Uses an exponential filter similar to the ADS1115 filter, to smooth data a bit. Use _scale_ and _offset_ to get the proper range for whatever you're measuring.
 
 | Attribute Name | Description                           |
 | -------------- | ------------------------------------- |
@@ -300,7 +300,7 @@ The address, in this case (because it's 1-Wire sensor) is a really big number be
 6. Set the path, so data will be output. In a browser, run:
 http://192.168.0.8/setSensorAttr?address=28:02:45:2A:00:00:80:AC&attrName=tempK&path=environment.outside.temp
 
-The example uses _environment.outside.temp_ for the path. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, including the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
+The example uses _environment.outside.temp_ for the path. It could be any valid SignalK path, or one that you make up, like environment.sigksensTempTest.temp. Whatever you choose will display all the places we've seen data display so far, except maybe the SignalK Instrument Panel. However, you should probably stick to the [defined specification](http://signalk.org/specification/1.0.0/doc/vesselsBranch.html) to make sure that any Consumers of SignalK data that you ever use will know how to display your data.
 
 Running setSensorAttr will cause the MCU to restart, and then it should start outputting the data from your new sensor. The quickest way to see it is to run `http://1.2.3.4` in your browser (changing "1.2.3.4" to the actual IP address of your MCU, of course).
 
