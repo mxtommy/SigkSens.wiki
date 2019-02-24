@@ -91,7 +91,7 @@ This sensor is used to get state change data from digital input pins on the MCU.
 
 **1-Wire Temperature**
 
-Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. All must be connected to the same GPIO pin (13).
+Multiple 1-Wire sensors are supported, including MAX31850 thermocouple boards. All must be connected to the same GPIO pin (D7/GPIO13).
 
 | Attribute Name | Description                  |
 | -------------- | ---------------------------- |
