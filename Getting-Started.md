@@ -55,7 +55,7 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 * AsyncTCP - [here on GitHub](https://github.com/me-no-dev/AsyncTCP/tree/idf-update) - notice it's not the "master" branch, but rather, the "idf-update" branch.
 * WifiManager (dev version) - [here on GitHub](https://github.com/tzapu/WiFiManager/tree/development).
 * uSSDP (the version that's correct for your board): [for ESP8266](https://github.com/me-no-dev/uSSDP), or [for ESP32](https://github.com/marian-craciunescu/uSSDP-ESP32). ONE OR THE OTHER - NOT BOTH!
-
+* If you're using an ESP32, and you're using a OneWire temperature sensor, but you're NOT using a MAX31850 (a board for getting temperatures from a thermocouple through the OneWire interface), install [this version of the OneWire library:](https://github.com/stickbreaker/OneWire). (If you're not using an ESP32, or you're using one and you're using a MAX31850 - see instructions below.)
 
 7. Install the ArduinoJson library. This time, it's going to be even easier, because ArduinoJson is one of the libraries included in the Arduino Library Manager. In the Arduino IDE, select Sketch - Include Library - Manage Libraries. After a few seconds, a very long list of Arduino libraries will appear. In the "Filter your search" field (upper right corner), type *arduinojson*, and click on the one called "ArduinoJson", authored by _Benoit Blanchon_. The latest version will be selected automatically, so click the [Install] button. The library will be installed, and the word "INSTALLED" will appear beside the name of the library. Leave Library Manager open - you're going to use it several more times.
 
@@ -66,7 +66,6 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 * Adafruit BMP280 library (by _Adafruit_)
 * MAX31850 DallasTemp library (by _Adafruit_)
 * If you're using an ESP8266, install the MAX31850 OneWire library (by _Adafruit_)
-* If you're using an ESP32, but you're not going to use a MAX31850 sensor (for use with a K-type thermocouple), install the OneWire library (by _Jim Studt, et al_)
 * If you're using an ESP32, and you ARE going to use a MAX31850, install the MAX31850 OneWire library (by _Adafruit_), but see Issue https://github.com/mxtommy/SigkSens/issues/67 - it will tell you how to get SigkSens to compile with that library. (Actually using a MAX31850 sensor hasn't been tested with it yet, though!)
 
 9. Close the Library Manager.
