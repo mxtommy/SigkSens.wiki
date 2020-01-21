@@ -52,7 +52,7 @@ NOTE: If you have any trouble locating, or downloading the ZIP file for, any lib
 6. Install the following libraries using the "download and install from a ZIP file" method you just did in steps 2 - 5.
 * ESPAsyncTCP - [here on GitHub](https://github.com/me-no-dev/ESPAsyncTCP).
 * ESPAsyncWebServer - [here on GitHub](https://github.com/me-no-dev/ESPAsyncWebServer).
-* AsyncTCP - [here on GitHub](https://github.com/me-no-dev/AsyncTCP/tree/idf-update) - notice it's not the "master" branch, but rather, the "idf-update" branch.
+* AsyncTCP - [here on GitHub](https://github.com/me-no-dev/AsyncTCP).
 * WifiManager (dev version) - [here on GitHub](https://github.com/tzapu/WiFiManager/tree/development).
 * uSSDP (the version that's correct for your board): for ESP8266, or [for ESP32](https://github.com/marian-craciunescu/uSSDP-ESP32). ONE OR THE OTHER - NOT BOTH! UPDATE: since this wiki page was written, a new version of uSSDP for the ESP8266 has a breaking change for SigkSens. The version that works can be found [here](https://github.com/mxtommy/SigkSens/blob/master/Libraries/uSSDP-master-for-SigkSens.zip). Copy it to your /libraries folder and unzip it - it should create a `uSSDP-master-for-SigkSens` folder with the correct files in it.
 * If you're using an ESP32, and you're using a OneWire temperature sensor, but you're NOT using a MAX31850 (a board for getting temperatures from a thermocouple through the OneWire interface), install [this version of the OneWire library:](https://github.com/stickbreaker/OneWire). (If you're not using an ESP32, or you're using one and you're using a MAX31850 - see instructions below.)
